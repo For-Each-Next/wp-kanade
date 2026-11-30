@@ -1,6 +1,7 @@
 /** Extract a consumer's immutable Kanade library source pin. */
 
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
     mkdirSync,
     mkdtempSync,
@@ -11,6 +12,7 @@ import {
     writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 
 const root = process.cwd();
 const pin = JSON.parse(
@@ -24,11 +26,12 @@ if (
         'kanade-library.json must pin the canonical Kanade library to a full Git commit.',
     );
 
+const maxArchiveSize = 32 * 1024 * 1024;
 const git = (cwd, ...args) =>
     execFileSync('git', args, {
         cwd,
         stdio: ['ignore', 'pipe', 'pipe'],
-        maxBuffer: 32 * 1024 * 1024,
+        maxBuffer: maxArchiveSize,
     });
 const sibling = join(dirname(root), 'wp-kanade-library');
 function hasPinnedSource(directory) {
@@ -63,35 +66,47 @@ function hasPinnedSource(directory) {
     }
 }
 
+function bundledArchive() {
+    const compressed = readFileSync(
+        join(root, 'vendor', 'kanade-library.tar.gz'),
+    );
+    const checksum = createHash('sha256').update(compressed).digest('hex');
+    if (checksum !== pin.archiveSha256)
+        throw new Error(
+            'Kanade library archive does not match archiveSha256.',
+        );
+
+    const archive = gunzipSync(compressed, {
+        maxOutputLength: maxArchiveSize,
+    });
+    // Git records the commit ID in the first two 512-byte tar blocks.
+    const revision = execFileSync('git', ['get-tar-commit-id'], {
+        input: archive.subarray(0, 1024),
+        encoding: 'utf8',
+    }).trim();
+    if (revision !== pin.revision)
+        throw new Error(
+            'Kanade library archive does not match the pinned revision.',
+        );
+    return archive;
+}
+
 const cache = join(root, '.kanade');
 mkdirSync(cache, { recursive: true });
 const temporary = mkdtempSync(join(cache, 'install-'));
 try {
-    let checkout = sibling;
-    if (!hasPinnedSource(checkout)) {
-        checkout = join(temporary, 'git');
-        mkdirSync(checkout);
-        git(checkout, 'init', '--quiet');
-        git(
-            checkout,
-            'fetch',
-            '--quiet',
-            '--no-tags',
-            '--depth=1',
-            `https://github.com/${pin.repository}.git`,
-            pin.revision,
-        );
-    }
+    const archive = hasPinnedSource(sibling)
+        ? git(
+              sibling,
+              'archive',
+              pin.revision,
+              'src',
+              'scripts',
+              'tests/library/support',
+          )
+        : bundledArchive();
     const tree = join(temporary, 'source');
     mkdirSync(tree);
-    const archive = git(
-        checkout,
-        'archive',
-        pin.revision,
-        'src',
-        'scripts',
-        'tests/library/support',
-    );
     execFileSync('tar', ['-x', '-f', '-'], { cwd: tree, input: archive });
     writeFileSync(join(tree, 'revision'), `${pin.revision}\n`);
     const directory = join(cache, 'library');

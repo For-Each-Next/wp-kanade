@@ -32,6 +32,22 @@ Each script pins the Kanade library to a full Git commit. Rolldown bundles the
 browser entrypoints, and esbuild minifies the compact format. Vue, Codex, and
 CodeMirror use MediaWiki ResourceLoader modules.
 
+Kanade can install the pinned library from a sibling checkout. A standalone
+checkout uses `vendor/kanade-library.tar.gz` and verifies its Git revision and
+SHA-256 against `kanade-library.json` before extraction.
+
+When updating the library pin, regenerate the archive from the selected commit
+and record its SHA-256 in `archiveSha256`. Commit the pin and archive together.
+Run these commands from Kanade after updating the revision in the pin file.
+
+```sh
+revision=$(node --print 'require("./kanade-library.json").revision')
+git -C ../wp-kanade-library archive --format=tar.gz \
+    --output="$PWD/vendor/kanade-library.tar.gz" "$revision" \
+    src scripts tests/library/support
+shasum -a 256 vendor/kanade-library.tar.gz
+```
+
 Use [WP's workspace workflow][wp-release] to build script artifacts and
 assemble Kanade. To assemble with an existing set of verified outputs, install
 Kanade's locked dependencies and set both inputs when running the integration
