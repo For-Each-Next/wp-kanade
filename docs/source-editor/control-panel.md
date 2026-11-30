@@ -52,13 +52,24 @@ matched citation text and any details on the reuse for rendering. Clear the
 checkbox and save to turn it off, or use **More → Reset settings**.
 [MediaWiki Reference Previews][reference-previews]
 
+## Preview article links
+
+On an **Edit source** page, hover over a local article link such as
+`[[Earth]]` or `[[Earth#Orbit|its orbit]]` in the textbox or CodeMirror.
+The preview shows the article's published introduction and a thumbnail
+when available. Select the title to open the link destination in a new tab,
+or press Escape to dismiss it. Source Editor sends the target title to the
+current wiki's summary service on hover.
+
 ## Add a source
 
 In the manager's **Sources** tab, type in **Source content** to filter existing
-sources. Choose **Generate source** or press Enter to start a citation from a
-URL, identifier, or citation text. Leave the field empty to enter details
-manually. In **Create citation source**, type in **Citation template** to filter
-the available templates. Review the fields and wikitext preview.
+sources. If one source matches, press Enter to insert its reference at the
+editor selection and close the manager. Choose **Generate source** to start a
+citation from a URL, identifier, or citation text. Leave the field empty to
+enter details manually. In **Create citation source**, type in **Citation
+template** to filter the available templates. Review the fields and wikitext
+preview.
 
 **Insert** puts a named citation reuse at the cursor or selection and adds its
 definition to the article's reference list. Section edits without a list in

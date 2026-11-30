@@ -1,6 +1,6 @@
 {
     "name": "kanade",
-    "version": "2026.1130.0",
+    "version": "2026.1130.1",
     "private": true,
     "type": "module",
     "description": "Integrated distribution of Kanade Wikimedia and game review scripts.",
@@ -33,7 +33,7 @@
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",
-        "@for-each-next/wp": "git+https://github.com/For-Each-Next/wp.git#7debc3662dc08e64ada729437b8b3ea6d57090d3",
+        "@for-each-next/wp": "git+https://github.com/For-Each-Next/wp.git#cb9a62bb4fefdbd84e69a668b3c6663bde1a2739",
         "@playwright/test": "1.65.1",
         "@types/node": "24.19.4",
         "@vue/compiler-sfc": "3.5.46",

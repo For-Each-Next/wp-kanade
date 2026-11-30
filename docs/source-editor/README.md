@@ -12,6 +12,8 @@ MediaWiki source editor. Accepted changes return to that editor for review.
 - Browse, reuse, and review existing sources and sub-references.
 - [Preview named references](control-panel.md#preview-references) in either
   native source editor.
+- [Preview local article links](control-panel.md#preview-article-links) in
+  the textbox or CodeMirror.
 
 ## Install and open
 
@@ -44,18 +46,20 @@ Screenshot source is [Nintendo, revision 1379167316][nintendo-revision] by
 [CC BY-SA 4.0][article-license]. See [capture provenance](images/README.md).
 
 Open the manager from the **References** shortcut or **References → Manage
-references**. Filter sources in **Source content**, or choose **Generate
-source**
-to start a draft. Leave the field empty for manual entry. Review the draft
-before inserting or updating a citation.
+references**. Filter sources in **Source content**. When one source matches,
+press Enter to insert its reference at the editor selection and return to the
+editor. Choose **Generate source** to start a draft. Leave the field empty for
+manual entry. Review the draft before inserting or updating a citation.
 
 The **Label** column shows the reference name with spaces in place of
 underscores. Unnamed citations can use their author and year as a label.
 If a label is unavailable for a short footnote, the table shows its
 `{{Sfn}}` call.
 The **Source** column shows the title with its language in parentheses
-when available. The line below shows the author, publication or website,
-and date at the precision supplied by the citation.
+when available. Hover over a linked title to see its URL. The author,
+publication or website, and date appear below as separate chips. Click a chip
+to select its full text for copying. Given names appear first when the
+citation uses separate name fields or a recognizable comma-delimited name.
 
 Pasting a web URL into **Source content** or a citation URL field removes
 its `utm_source` query parameter.
