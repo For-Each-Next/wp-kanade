@@ -4,6 +4,8 @@ Read the [affected tool guide and dependency rules](docs/architecture.md),
 [development](docs/development.md), and [UI guidelines](docs/ui-guidelines.md).
 Use the [Kanade development skill](.agents/skills/kanade-development/SKILL.md)
 for tool workflows, browser startup, and distribution regressions.
+Use the [Kanade tool creation skill](.agents/skills/kanade-create-tool/SKILL.md)
+when adding a new standalone tool to the collection.
 
 Kanade owns the public distribution and cross-script startup checks. Each
 script repository owns its runtime, tests, and locked build. The shared
