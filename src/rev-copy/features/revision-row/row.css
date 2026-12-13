@@ -1,0 +1,91 @@
+/**
+ * @file src/rev-copy/features/revision-row/row.css
+ * Purpose: Style the inline Revision Copy toolbar.
+ * Contents: Wikitext, action links, focus, and print visibility.
+ */
+
+.kanade-rev-copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-25, 4px) var(--spacing-75, 12px);
+    margin: 0;
+    font-size: 0.875em;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+code.kanade-rev-copy-page,
+code.kanade-rev-copy-permalink,
+.kanade-rev-copy-revision-wikitext {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-family: var(--font-family-monospace, monospace);
+    font-size: 1em;
+}
+
+.kanade-rev-copy-row code[role='button'] {
+    cursor: text;
+    user-select: text;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .kanade-rev-copy-revision-loading > span {
+        animation: kanade-rev-copy-revision-dot 1.2s steps(1) infinite;
+    }
+
+    .kanade-rev-copy-revision-loading > span:nth-child(2) {
+        animation-delay: -0.8s;
+    }
+
+    .kanade-rev-copy-revision-loading > span:nth-child(3) {
+        animation-delay: -0.4s;
+    }
+}
+
+@keyframes kanade-rev-copy-revision-dot {
+    33.33%,
+    100% {
+        opacity: 0.3;
+    }
+}
+
+.kanade-rev-copy-actions {
+    min-width: 0;
+}
+
+.kanade-rev-copy-action-bracket,
+.kanade-rev-copy-action-separator {
+    color: var(--color-subtle, #54595d);
+}
+
+.kanade-rev-copy-action {
+    color: var(--color-progressive, #36c);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.kanade-rev-copy-action:hover {
+    text-decoration: underline;
+}
+
+.kanade-rev-copy-action:focus-visible,
+.kanade-rev-copy-row code[role='button']:focus-visible {
+    outline: 2px solid var(--outline-color-progressive--focus, #36c);
+    outline-offset: 2px;
+}
+
+.kanade-rev-copy-action[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: default;
+}
+
+@media print {
+    .kanade-rev-copy-row {
+        display: none;
+    }
+}

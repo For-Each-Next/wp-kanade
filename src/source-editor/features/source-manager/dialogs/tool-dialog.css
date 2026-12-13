@@ -1,0 +1,92 @@
+/**
+ * @file src/source-editor/features/source-manager/dialogs/tool-dialog.css
+ * Purpose: Lay out the consistency review and checker dialogs.
+ *
+ * Contents: Layout and accessible labels.
+ */
+
+.kanade-source-editor-source-analysis__findings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-150, 24px);
+}
+
+.kanade-source-editor-source-analysis__tabs .cdx-tab {
+    padding-block-start: var(--spacing-150, 24px);
+}
+
+.kanade-source-editor-source-analysis__finding {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-100, 16px);
+}
+
+.kanade-source-editor-source-analysis__finding > .cdx-field,
+.kanade-source-editor-source-analysis__finding-heading > :is(h3, p) {
+    margin: 0;
+}
+
+.kanade-source-editor-source-analysis__finding-heading > h3 {
+    margin-block-end: var(--spacing-25, 4px);
+    padding: 0;
+    border: 0;
+    font-size: var(--font-size-medium, 1rem);
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-analysis__occurrences {
+    display: grid;
+    gap: var(--spacing-75, 12px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kanade-source-editor-source-analysis__radio-options,
+.kanade-source-editor-source-analysis__changed-row {
+    display: grid;
+    gap: var(--spacing-75, 12px);
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-analysis__radio-options > .cdx-radio {
+    margin-block-end: 0;
+}
+
+.kanade-source-editor-source-analysis__changed-row > .cdx-button {
+    justify-self: start;
+}
+
+.kanade-source-editor-source-analysis__selection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-75, 12px);
+    justify-content: start;
+}
+
+.kanade-source-editor-source-analysis__changed-row > span {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-50, 8px);
+}
+
+.kanade-source-editor-source-analysis__occurrence-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-50, 8px);
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-analysis__occurrences small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+    .kanade-source-editor-source-analysis__selection-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

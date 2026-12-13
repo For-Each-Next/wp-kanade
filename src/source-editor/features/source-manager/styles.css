@@ -1,0 +1,118 @@
+/**
+ * @file src/source-editor/features/source-manager/styles.css
+ * Purpose: Stack dialog content and lay out action groups.
+ *
+ * Contents: Layout and accessible labels.
+ */
+
+/* Keep the owned desktop width when the host loads Codex after these styles. */
+@media (min-width: 640px) {
+    .cdx-dialog.kanade-source-editor-source-manager,
+    .cdx-dialog.kanade-source-editor-source-manager__draft-dialog,
+    .cdx-dialog.kanade-source-editor-source-manager__tool-dialog {
+        max-width: 64rem;
+    }
+}
+
+.kanade-source-editor-source-manager__dialog-body-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-100, 16px);
+}
+
+.kanade-source-editor-source-manager__dialog-body-content
+    > :is(.cdx-field, .cdx-message, p, ol) {
+    margin: 0;
+}
+
+.kanade-source-editor-source-manager__loading {
+    display: grid;
+    gap: var(--spacing-25, 4px);
+}
+
+.kanade-source-editor-source-manager__existing-list {
+    display: grid;
+    gap: var(--spacing-75, 12px);
+    padding: 0;
+    list-style: none;
+}
+
+.kanade-source-editor-source-manager__existing-row {
+    display: grid;
+    gap: var(--spacing-75, 12px);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.kanade-source-editor-source-manager__existing-summary {
+    display: grid;
+    gap: var(--spacing-25, 4px);
+    min-width: 0;
+}
+
+.kanade-source-editor-source-manager__existing-name,
+.kanade-source-editor-source-manager__existing-title,
+.kanade-source-editor-source-manager__existing-meta {
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__existing-title {
+    min-width: 0;
+}
+
+.kanade-source-editor-source-manager__field-error {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__source-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-75, 12px);
+}
+
+.kanade-source-editor-source-manager__footer {
+    display: grid;
+    gap: var(--spacing-100, 16px);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.kanade-source-editor-source-manager__footer-note {
+    margin: 0;
+    color: var(--color-subtle, #54595d);
+    font-size: var(--font-size-small, 0.875rem);
+}
+
+.kanade-source-editor-source-manager__footer-actions {
+    align-items: center;
+    display: flex;
+    flex-grow: 1;
+    flex-wrap: wrap;
+    gap: var(--spacing-75, 12px);
+    justify-content: end;
+    min-width: 0;
+}
+
+@media (max-width: 639px) {
+    :is(
+            .kanade-source-editor-source-manager,
+            .kanade-source-editor-source-manager__draft-dialog,
+            .kanade-source-editor-source-manager__tool-dialog,
+            .kanade-source-editor-source-manager__parameter-alias-dialog,
+            .kanade-source-editor-source-manager__reference-reuse-dialog
+        )
+        .cdx-field
+        > .cdx-label:not(.cdx-label--visually-hidden) {
+        padding-block-end: var(--spacing-50, 8px);
+    }
+
+    .kanade-source-editor-source-manager__footer-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kanade-source-editor-source-manager__footer-actions > .cdx-button {
+        min-inline-size: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}

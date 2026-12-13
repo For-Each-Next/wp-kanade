@@ -1,0 +1,307 @@
+/**
+ * @file src/wpvg-assessor/features/assessment/dialogs/assessment-dialog.css
+ * Purpose: Structural layouts for assessment forms, batch reviews, and compact mode.
+ *
+ * Table of contents:
+ * 1. Styles and responsive rules
+ */
+
+.kanade-wpvg-assessor-dialog.cdx-dialog {
+    max-width: 76rem;
+}
+
+.kanade-wpvg-assessor-dialog__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--spacing-75, 0.75rem);
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.kanade-wpvg-assessor-dialog__actions--stacked {
+    align-items: stretch;
+    flex-direction: column;
+}
+
+.kanade-wpvg-assessor-batch-content {
+    min-block-size: 12rem;
+    position: relative;
+}
+
+.kanade-wpvg-assessor-batch-review {
+    display: grid;
+    gap: var(--spacing-150, 1.5rem);
+    min-inline-size: 0;
+}
+
+.kanade-wpvg-assessor-batch-instructions {
+    display: grid;
+    gap: var(--spacing-100, 1rem);
+}
+
+.kanade-wpvg-assessor-batch-instructions p {
+    margin: 0;
+}
+
+.kanade-wpvg-assessor-batch-table-scroll {
+    max-block-size: 52vh;
+    overflow: auto;
+}
+
+.kanade-wpvg-assessor-batch-table {
+    border-collapse: collapse;
+    inline-size: 100%;
+    text-align: start;
+}
+
+.kanade-wpvg-assessor-batch-table caption,
+.kanade-wpvg-assessor-sr {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.kanade-wpvg-assessor-batch-table th,
+.kanade-wpvg-assessor-batch-table td {
+    border: 1px solid var(--border-color-muted, #dadde3);
+    min-inline-size: 7rem;
+    overflow-wrap: anywhere;
+    padding: var(--spacing-75, 0.75rem);
+    vertical-align: top;
+}
+
+.kanade-wpvg-assessor-batch-table thead th {
+    background: var(--background-color-neutral-subtle, #f8f9fa);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.kanade-wpvg-assessor-batch-table .kanade-wpvg-assessor-batch-select,
+.kanade-wpvg-assessor-batch-table .kanade-wpvg-assessor-batch-actions {
+    inline-size: 1%;
+    min-inline-size: 2.5rem;
+    white-space: nowrap;
+}
+
+.kanade-wpvg-assessor-edit {
+    margin-inline-end: 0.25rem;
+}
+
+.kanade-wpvg-assessor-edit svg,
+.kanade-wpvg-assessor-trash svg {
+    display: block;
+}
+
+.kanade-wpvg-assessor-batch-table summary {
+    cursor: pointer;
+}
+
+.kanade-wpvg-assessor-batch-table details[open] summary {
+    margin-block-end: var(--spacing-50, 0.5rem);
+}
+
+.kanade-wpvg-assessor-batch-overlay {
+    align-items: flex-start;
+    background: var(--background-color-backdrop-light, #ffffffcc);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding: var(--spacing-150, 1.5rem);
+    position: absolute;
+    z-index: 2;
+}
+
+.kanade-wpvg-assessor-batch-progress {
+    display: grid;
+    gap: var(--spacing-50, 0.5rem);
+    inline-size: 28rem;
+    inset-block-start: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    position: sticky;
+}
+
+.kanade-wpvg-assessor-batch-progress p {
+    margin: 0;
+}
+
+.kanade-wpvg-assessor-dialog__body,
+.kanade-wpvg-assessor-assessment-grid,
+.kanade-wpvg-assessor-controls,
+.kanade-wpvg-assessor-mini__body,
+.kanade-wpvg-assessor-mini__form {
+    display: grid;
+    gap: var(--spacing-150, 1.5rem);
+    min-inline-size: 0;
+}
+
+.kanade-wpvg-assessor-dialog .kanade-wpvg-assessor-description {
+    margin: 0;
+}
+
+.kanade-wpvg-assessor-status-region:empty {
+    display: none;
+}
+
+.kanade-wpvg-assessor-status-region {
+    display: grid;
+    gap: var(--spacing-100, 1rem);
+}
+
+.kanade-wpvg-assessor-assessment-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.kanade-wpvg-assessor-video-games.cdx-accordion {
+    margin-inline: 0;
+}
+
+.kanade-wpvg-assessor-form-section,
+.kanade-wpvg-assessor-video-games > .cdx-accordion__content {
+    display: grid;
+    gap: var(--spacing-100, 1rem);
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+}
+
+.kanade-wpvg-assessor-form-section > .cdx-field,
+.kanade-wpvg-assessor-video-games > .cdx-accordion__content > .cdx-field {
+    margin: 0;
+    min-inline-size: 0;
+}
+
+.kanade-wpvg-assessor-form-section > .kanade-wpvg-assessor-section-title {
+    border: 0;
+    font-size: var(--font-size-large, 1.125rem);
+    font-weight: var(--font-weight-bold, 700);
+    line-height: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+.kanade-wpvg-assessor-dialog .kanade-wpvg-assessor-field-title {
+    margin: 0 0 var(--spacing-25, 0.25rem);
+}
+
+.kanade-wpvg-assessor-check-list,
+.kanade-wpvg-assessor-choice-list {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-75, 0.75rem);
+    overflow-wrap: anywhere;
+}
+
+.kanade-wpvg-assessor-custom-class-row {
+    align-items: center;
+    display: grid;
+    gap: var(--spacing-75, 0.75rem);
+    grid-template-columns: max-content minmax(0, 6rem);
+}
+
+.kanade-wpvg-assessor-check-list > .cdx-checkbox,
+.kanade-wpvg-assessor-choice-list > .cdx-radio,
+.kanade-wpvg-assessor-custom-class-row > .cdx-radio,
+.kanade-wpvg-assessor-mini__choices > .cdx-checkbox {
+    margin: 0;
+    min-inline-size: 0;
+    white-space: normal;
+}
+
+.kanade-wpvg-assessor-custom-class-input {
+    min-width: 0;
+}
+
+.kanade-wpvg-assessor-dialog .kanade-wpvg-assessor-comparison-help {
+    margin-block-end: var(--spacing-100, 1rem);
+}
+
+.kanade-wpvg-assessor-mini {
+    background-color: var(--background-color-base, #fff);
+    border: 1px solid var(--border-color-base, #a2a9b1);
+    border-radius: var(--border-radius-base, 2px);
+    box-shadow: 0 2px 6px var(--box-shadow-color-alpha-base, #0003);
+    box-sizing: border-box;
+    color: var(--color-base, #202122);
+    display: grid;
+    font-family: var(--font-family-base, sans-serif);
+    grid-template-rows: minmax(0, 1fr);
+    inline-size: 28rem;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    max-block-size: 75dvh;
+    max-inline-size: calc(100vw - 2rem);
+    overflow-wrap: anywhere;
+    padding: var(--spacing-150, 1.5rem);
+    position: fixed;
+    z-index: 500;
+}
+
+.kanade-wpvg-assessor-mini__layout {
+    display: grid;
+    gap: var(--spacing-150, 1.5rem);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-block-size: 0;
+    min-inline-size: 0;
+}
+
+.kanade-wpvg-assessor-mini__title {
+    border: 0;
+    font-size: var(--font-size-x-large, 1.25rem);
+    font-weight: var(--font-weight-bold, 700);
+    line-height: var(--line-height-x-large, 1.875rem);
+    margin: 0;
+    padding: 0;
+}
+
+.kanade-wpvg-assessor-mini__body {
+    grid-auto-rows: max-content;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-inline-end: var(--spacing-25, 0.25rem);
+}
+
+.kanade-wpvg-assessor-mini__state {
+    display: grid;
+    gap: var(--spacing-100, 1rem);
+    min-inline-size: 0;
+}
+
+.kanade-wpvg-assessor-mini__state p {
+    margin: 0;
+}
+
+.kanade-wpvg-assessor-mini__source {
+    min-inline-size: 0;
+}
+
+.kanade-wpvg-assessor-mini__actions,
+.kanade-wpvg-assessor-mini__choices {
+    display: grid;
+    gap: var(--spacing-75, 0.75rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kanade-wpvg-assessor-mini__submit {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 639px) {
+    /* Codex uses its desktop label spacing at all widths in the host build. */
+    :is(
+            .kanade-wpvg-assessor-dialog,
+            .kanade-wpvg-assessor-mini,
+            .kanade-wpvg-assessor-category-dialog,
+            .kanade-wpvg-assessor-archive-dialog
+        )
+        .cdx-field
+        > .cdx-label:not(.cdx-label--visually-hidden) {
+        padding-block-end: var(--spacing-50, 0.5rem);
+    }
+}

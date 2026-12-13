@@ -1,0 +1,10 @@
+{
+    "extends": "../../tsconfig.json",
+    "include": [
+        "../../src/source-editor/**/*.ts",
+        "../../src/source-editor/**/*.vue",
+        "../../tests/source-editor/**/*.ts",
+        "../../scripts/source-editor/**/*.ts"
+    ],
+    "exclude": []
+}

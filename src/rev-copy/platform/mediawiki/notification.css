@@ -1,0 +1,37 @@
+/**
+ * @file src/rev-copy/platform/mediawiki/notification.css
+ * Purpose: Position copy-success feedback independently of host notification areas.
+ * Contents: Scoped toast placement and print visibility.
+ */
+
+#kanade-rev-copy-copy-notification .cdx-toast,
+.kanade-rev-copy-notification-fallback {
+    position: fixed;
+    top: var(--spacing-100, 16px);
+    right: var(--spacing-100, 16px);
+    bottom: auto;
+    left: auto;
+    z-index: 1000;
+    width: fit-content;
+    max-width: calc(100vw - var(--spacing-200, 32px));
+    margin: 0;
+    transform: none;
+}
+#kanade-rev-copy-copy-notification .cdx-toast {
+    max-width: min(32rem, calc(100vw - var(--spacing-200, 32px)));
+}
+
+body:has(.kanade-rev-copy-advanced-dialog)
+    :is(
+        #kanade-rev-copy-copy-notification .cdx-toast,
+        .kanade-rev-copy-notification-fallback
+    ) {
+    visibility: hidden;
+}
+
+@media print {
+    #kanade-rev-copy-copy-notification,
+    .kanade-rev-copy-notification-fallback {
+        display: none;
+    }
+}

@@ -1,0 +1,358 @@
+{
+    "capturedAt": "2026-11-27T13:02:10.864Z",
+    "method": "Actual Wikimedia source pages, native MediaWiki/Vue/Codex/API/assets, current bundle injection, and Chromium screenshots. No simulated article text or API responses. No wiki saves.",
+    "bundleArtifact": "dist/kanade-source-editor.min.js",
+    "bundleSha256": "252e7afac4de4e6a561c8efd421e13c9a6e30d2c965b8406dc8adaccdf395fb2",
+    "captures": {
+        "formatting (en).png": {
+            "article": "Nintendo",
+            "revisionId": 1379167316,
+            "timestamp": "2026-10-08T09:10:21Z",
+            "sourceSha256": "054d2c37a9854c83ed3d27095d166938ae6de49433f73fc95c7bac9baadef0ee",
+            "sourceBytes": 271838,
+            "revisionContentSha256": "32f043e74f11eb7cf2a02c951cab3d3c6e9249e8aad720f022ee3ad2bc887a40",
+            "revisionContentBytes": 271837,
+            "nativeTerminalNewline": true,
+            "originalReadOnly": true,
+            "nativeDismissals": [],
+            "locale": "en",
+            "url": "https://en.wikipedia.org/w/index.php?title=Nintendo&oldid=1379167316&action=edit&veswitched=1&uselang=en&useskin=vector-2022",
+            "config": {
+                "wgPageName": "Nintendo",
+                "wgRevisionId": 0,
+                "wgCurRevisionId": 1387441791,
+                "wgUserLanguage": "en",
+                "wgContentLanguage": "en",
+                "wgWikiID": "enwiki",
+                "skin": "vector-2022"
+            },
+            "state": "Formatting preferences over the enabled native CodeMirror editor",
+            "codeMirrorEnabled": true,
+            "codeMirrorDefaultEnabled": true,
+            "editBoxHeight": 739.96875,
+            "editorBottom": 739.5,
+            "templateListTop": 756.5,
+            "editorScrollY": 935,
+            "panelText": "Source Editor\nFormatting\nReferences\nEnable CodeMirror by default\nFormatting options\nFormat HTML tags\nBeautify tag whitespace and inline CSS.\nTemplate layout\nAdjust indentation and parameter spacing in multiline templates.\nFirst parameter on each line\nKeep existing spacing\nAlign values\nRemove extra spacing\nOther parameters on the same line\nKeep existing spacing\nAlign names\nAlign names and values\nRemove extra spacing\nIndent nested templates\nSpaces per indentation level\nLeave the first nesting level unindented\nLayout example\n{{Tracklists\n  | 1 = {{tracklist\n    | heading  = Side A | comment = ...\n    | title1 = 春日来信 | note1 = 现场版   | length1 = 3:45\n    | title2 = Home     | note2 = Acoustic | length2 = 2:56\n  }}\n  | 2 = {{tracklist\n    | heading  = Side B | comment = ...\n    | title1 = 漫长的旅途    | note1 = 录音室版 | length1 = 4:08\n    | title2 = Morning light | note2 = Live     | length2 = 3:32\n  }}\n}}\nRedirects\nExcept in a few cases such as navigation templates, generally do not “fix” redirects.\nReplace redirects with target page titles\nMore\nCancel\nSave settings\nFormat page",
+            "image": "formatting (en).png",
+            "imageSha256": "185c92b6077fd54fba31e25c3ab3fa53492154c4cb5d419ef14ab6622d9eaff5",
+            "viewport": { "width": 1366, "height": 768 },
+            "deviceScaleFactor": 1,
+            "capturedAt": "2026-11-27T12:45:54.864Z",
+            "bundleArtifact": "dist/kanade-source-editor.min.js",
+            "bundleSha256": "23f091fe0eb17c20fa46d347ef6f84f81ec7108e41920e280ef3e3d3604d72b7",
+            "apiResponses": [],
+            "assets": [
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=site.styles&only=styles&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.charinsert.styles%7Cext.readingLists.bookmark.icons%2Cstyles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediamessages.styles%7Cmediawiki.ui.button%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles&only=styles&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=startup&only=scripts&raw=1&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?modules=skins.vector.icons&image=language&variant=progressive&format=original&lang=en&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?modules=skins.vector.icons&image=verticalEllipsis&format=original&lang=en&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?modules=skins.vector.icons&image=menu&format=original&lang=en&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.gadget.ReferenceTooltips%2Ccharinsert%2CrefToolbar%2Cswitcher&skin=vector-2022&version=a134l",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.wikiEditor&skin=vector-2022&version=ykn0h",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.visualEditor.core.utils.parsing%7Cext.visualEditor.desktopArticleTarget.init%7Cext.visualEditor.progressBarWidget%2CsupportCheck%2CtargetLoader%2CtempWikitextEditorWidget%2Ctrack%2Cve&skin=vector-2022&version=12tsk",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.CodeMirror%2Ccharinsert%2CeventLogging%2CnavigationTiming%2Cpopups%2CreaderExperiments%2FpreferredSources%2CtestKitchen%2CwikimediaEvents%7Cext.CodeMirror.WikiEditor%2Cinit%2Clib%7Cext.CodeMirror.mode.mediawiki%7Cext.centralNotice.geoIP%7Cext.centralauth.centralautologin%7Cext.checkUser.clientHints%7Cext.cx.eventlogging.campaigns%7Cext.echo.centralauth%7Cext.eventLogging.metricsPlatform%7Cext.uls.interface%2Cpreferences%2Cwebfonts%7Cext.urlShortener.toolbar%7Cext.wikimediaCustomizations.donor%2CdonorAccountCreation%7Cext.wikimediaEvents.testKitchen%7Cjquery%2Coojs%2Coojs-ui-core%2Coojs-ui-widgets%2Csite%7Cjquery.client%2CmakeCollapsible%2CtextSelection%2Cui%7Cjquery.makeCollapsible.styles%7Cmediawiki.String%2CTitle%2Capi%2Cbase%2Ccldr%2Ccookie%2Cexperiments%2CjqueryMsg%2Clanguage%2Crouter%2Cstorage%2Ctemplate%2Cuser%2Cutil%2CvisibleTimeout%2Cwidgets%7Cmediawiki.action.edit.collapsibleFooter%7Cmediawiki.editfont.styles%7Cmediawiki.language.specialCharacters%7Cmediawiki.libs.pluralruleparser%7Cmediawiki.page.ready%7Cmediawiki.page.watch.ajax%7Cmediawiki.widgets.styles%7Cmmv.bootstrap%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui-widgets.icons%7Coojs-ui.styles.icons-content%2Cicons-editing-advanced%2Cicons-editing-citation%2Cicons-editing-core%2Cicons-editing-list%2Cicons-editing-styling%2Cicons-interactions%2Cicons-media%2Cindicators%7Cskins.vector.clientPreferences%2Cjs%7Cskins.vector.icons.js%7Cwikibase.databox.fromWikidata&skin=vector-2022&version=a3qbt",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.gadget.charinsert-core&skin=vector-2022&version=lovve",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.centralauth.ForeignApi%7Cext.cite.referencePreviews%7Cext.math.popup%7Cext.popups.main%7Cmediawiki.ForeignApi%7Cmediawiki.ForeignApi.core&skin=vector-2022&version=hgu8b",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.visualEditor.switching&skin=vector-2022&version=12a9c",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.uls.common%2Ci18n%2Cime%2Clanguagenames%2Cmediawiki%2Cmessages%7Cjquery.i18n%2Cime%2Culs%7Cjquery.uls.data%2Cgrid&skin=vector-2022&version=ou41c",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=oojs-ui%2Coojs-ui-toolbars%2Coojs-ui-windows%7Coojs-ui-toolbars.icons%7Coojs-ui-windows.icons%7Coojs-ui.styles.icons-accessibility&skin=vector-2022&version=19cvw",
+                    "status": 200
+                },
+                {
+                    "url": "https://en.wikipedia.org/w/load.php?lang=en&modules=%40wikimedia%2Fcodex%2Ccodex-styles%2Cvue&skin=vector-2022&version=9ggas",
+                    "status": 200
+                }
+            ],
+            "pageErrors": [],
+            "writes": [],
+            "dialogs": [
+                {
+                    "className": "cdx-dialog cdx-dialog--dividers cdx-dialog--fixed-height cdx-dialog--fixed-height-custom kanade-source-editor-dialog",
+                    "bodyScrollTop": 0
+                }
+            ]
+        },
+        "edit citation (zh-Hans).png": {
+            "article": "信賴鈴音 ～蕭邦之夢～",
+            "revisionId": 94743103,
+            "timestamp": "2026-10-04T02:44:43Z",
+            "sourceSha256": "492a55f466a5a9261a7f87917ea3c5ac943b2da05673f3e167edf169f199db6b",
+            "sourceBytes": 60892,
+            "revisionContentSha256": "49e623ff1ab18fd7df63fafe2d26dd03c2c09cc5805ef1e4d5907293ee449038",
+            "revisionContentBytes": 60891,
+            "nativeTerminalNewline": true,
+            "originalReadOnly": true,
+            "nativeDismissals": [
+                {
+                    "dialog": "MediaWiki first-edit welcome",
+                    "action": "开始编辑"
+                }
+            ],
+            "locale": "zh-Hans",
+            "url": "https://zh.wikipedia.org/w/index.php?title=%E4%BF%A1%E8%B3%B4%E9%88%B4%E9%9F%B3+%EF%BD%9E%E8%95%AD%E9%82%A6%E4%B9%8B%E5%A4%A2%EF%BD%9E&oldid=94743103&action=edit&veswitched=1&uselang=zh-cn&useskin=vector-2022",
+            "config": {
+                "wgPageName": "信賴鈴音_～蕭邦之夢～",
+                "wgRevisionId": 0,
+                "wgCurRevisionId": 95081087,
+                "wgUserLanguage": "zh-cn",
+                "wgContentLanguage": "zh",
+                "wgWikiID": "zhwiki",
+                "skin": "vector-2022"
+            },
+            "state": "Editing an existing citation with the preview below its parameters",
+            "sourceTitle": "ディレクションチームインタビュー",
+            "image": "edit citation (zh-Hans).png",
+            "imageSha256": "34790232c74e648594f27a1365f1ff8b71d2a8a550fc1a8b63854ea2bb74cd35",
+            "viewport": { "width": 1366, "height": 768 },
+            "deviceScaleFactor": 1,
+            "capturedAt": "2026-11-27T13:02:23.009Z",
+            "bundleArtifact": "dist/kanade-source-editor.min.js",
+            "bundleSha256": "252e7afac4de4e6a561c8efd421e13c9a6e30d2c965b8406dc8adaccdf395fb2",
+            "apiResponses": [],
+            "assets": [
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.charinsert.styles%7Cext.readingLists.bookmark.icons%2Cstyles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediamessages.styles%7Cmediawiki.ui.button%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles&only=styles&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.gadget.DefaultSummaries-pagestyles%2CEditCommon-styles%2CProtectionIndicator%2ChideConversionTab%2ChideNewULSVariantsList-pagestyles%2Cilhpp-initial-pagestyles%2Clarge-font%2CmetaBox-pagestyles%2Ctext-spacing&only=styles&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=site.styles&only=styles&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=startup&only=scripts&raw=1&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?modules=skins.vector.icons&image=menu&format=original&lang=zh-cn&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?modules=skins.vector.icons&image=language&variant=progressive&format=original&lang=zh-cn&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?modules=skins.vector.icons&image=verticalEllipsis&format=original&lang=zh-cn&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.visualEditor.core.utils.parsing%7Cext.visualEditor.desktopArticleTarget.init%7Cext.visualEditor.progressBarWidget%2CsupportCheck%2CtargetLoader%2CtempWikitextEditorWidget%2Ctrack%2Cve&skin=vector-2022&version=v7q4f",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.CodeMirror.init%7Cext.centralNotice.geoIP%7Cext.centralauth.centralautologin%7Cext.charinsert%2CeventLogging%2CnavigationTiming%2Cpopups%2CreaderExperiments%2FpreferredSources%2CtestKitchen%2CwikimediaEvents%7Cext.checkUser.clientHints%7Cext.cx.eventlogging.campaigns%7Cext.echo.centralauth%7Cext.eventLogging.metricsPlatform%7Cext.uls.common%2Ci18n%2Cinterface%2Clanguagenames%2Cmediawiki%2Cmessages%2Cpreferences%2Cwebfonts%7Cext.urlShortener.toolbar%7Cext.wikimediaCustomizations.donor%2CdonorAccountCreation%7Cext.wikimediaEvents.testKitchen%7Cjquery%2Coojs%2Coojs-ui-core%2Coojs-ui-windows%2Csite%7Cjquery.client%2Ci18n%2CmakeCollapsible%2CtextSelection%2Culs%7Cjquery.makeCollapsible.styles%7Cjquery.uls.data%2Cgrid%7Cmediawiki.String%2CTitle%2Capi%2Cbase%2Ccldr%2Ccookie%2Cexperiments%2Chelplink%2CjqueryMsg%2Clanguage%2Crouter%2Cstorage%2Cuser%2Cutil%2CvisibleTimeout%7Cmediawiki.action.edit.collapsibleFooter%7Cmediawiki.editfont.styles%7Cmediawiki.libs.pluralruleparser%7Cmediawiki.page.ready%7Cmediawiki.page.watch.ajax%7Cmmv.bootstrap%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui-windows.icons%7Coojs-ui.styles.indicators%7Cskins.vector.clientPreferences%2Cjs%7Cskins.vector.icons.js%7Cwikibase.databox.fromWikidata&skin=vector-2022&version=x6wqk",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.centralauth.ForeignApi%7Cext.cite.referencePreviews%7Cext.math.popup%7Cext.popups.main%7Cmediawiki.ForeignApi%7Cmediawiki.ForeignApi.core&skin=vector-2022&version=5kepf",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.visualEditor.switching&skin=vector-2022&version=c66vi",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.wikiEditor&skin=vector-2022&version=n6ji4",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.gadget.AdvancedSiteNotices%2CDefaultSummaries%2CDifflink%2CEditCommon%2CEdittools-refToolbar%2CHanAssist%2CNavFrame%2CVariantAlly%2CcollapsibleTables%2Cedit0%2ChideNewULSVariantsList%2Cilhpp%2CmetaBox%2CnoteTA%2Cpseudonamespace-UI%2CscrollUpButton%2Cswitcher%2Cunihan-helper%2Cwarn-archive-today&skin=vector-2022&version=faglr",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=ext.visualEditor.welcome&skin=vector-2022&version=1vv66",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=oojs-ui%2Coojs-ui-toolbars%7Coojs-ui-toolbars.icons%7Coojs-ui.styles.icons-accessibility&skin=vector-2022&version=rffsx",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=jquery.ui%7Cmediawiki.language.specialCharacters%7Cmediawiki.template%2Cwidgets%7Cmediawiki.widgets.styles%7Coojs-ui-widgets%7Coojs-ui-widgets.icons%7Coojs-ui.styles.icons-content%2Cicons-editing-advanced%2Cicons-editing-citation%2Cicons-editing-core%2Cicons-editing-list%2Cicons-editing-styling%2Cicons-media&skin=vector-2022&version=ie9kn",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-cn&modules=%40wikimedia%2Fcodex%2Ccodex-styles%2Cvue&skin=vector-2022&version=1dapn",
+                    "status": 200
+                }
+            ],
+            "pageErrors": [],
+            "writes": [],
+            "dialogs": [
+                {
+                    "className": "cdx-dialog cdx-dialog--dividers cdx-dialog--fixed-height cdx-dialog--fixed-height-custom kanade-source-editor-source-manager",
+                    "bodyScrollTop": 416
+                },
+                {
+                    "className": "cdx-dialog cdx-dialog--dividers cdx-dialog--fixed-height cdx-dialog--fixed-height-custom kanade-source-editor-source-manager__draft-dialog",
+                    "bodyScrollTop": 1205
+                }
+            ]
+        },
+        "sources (zh-Hant).png": {
+            "article": "信賴鈴音 ～蕭邦之夢～",
+            "revisionId": 94743103,
+            "timestamp": "2026-10-04T02:44:43Z",
+            "sourceSha256": "492a55f466a5a9261a7f87917ea3c5ac943b2da05673f3e167edf169f199db6b",
+            "sourceBytes": 60892,
+            "revisionContentSha256": "49e623ff1ab18fd7df63fafe2d26dd03c2c09cc5805ef1e4d5907293ee449038",
+            "revisionContentBytes": 60891,
+            "nativeTerminalNewline": true,
+            "originalReadOnly": true,
+            "nativeDismissals": [
+                {
+                    "dialog": "MediaWiki first-edit welcome",
+                    "action": "開始編輯"
+                }
+            ],
+            "locale": "zh-Hant",
+            "url": "https://zh.wikipedia.org/w/index.php?title=%E4%BF%A1%E8%B3%B4%E9%88%B4%E9%9F%B3+%EF%BD%9E%E8%95%AD%E9%82%A6%E4%B9%8B%E5%A4%A2%EF%BD%9E&oldid=94743103&action=edit&veswitched=1&uselang=zh-tw&useskin=vector-2022",
+            "config": {
+                "wgPageName": "信賴鈴音_～蕭邦之夢～",
+                "wgRevisionId": 0,
+                "wgCurRevisionId": 95081087,
+                "wgUserLanguage": "zh-tw",
+                "wgContentLanguage": "zh",
+                "wgWikiID": "zhwiki",
+                "skin": "vector-2022"
+            },
+            "state": "Source list of existing citations",
+            "image": "sources (zh-Hant).png",
+            "imageSha256": "5e309653037f3d2dc753f96e0d6bf95d73aea5104ffb9cbb32f0f820d00091de",
+            "viewport": { "width": 1366, "height": 768 },
+            "deviceScaleFactor": 1,
+            "capturedAt": "2026-11-27T13:00:28.241Z",
+            "bundleArtifact": "dist/kanade-source-editor.min.js",
+            "bundleSha256": "252e7afac4de4e6a561c8efd421e13c9a6e30d2c965b8406dc8adaccdf395fb2",
+            "apiResponses": [],
+            "assets": [
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.charinsert.styles%7Cext.readingLists.bookmark.icons%2Cstyles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediamessages.styles%7Cmediawiki.ui.button%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles&only=styles&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.gadget.DefaultSummaries-pagestyles%2CEditCommon-styles%2CProtectionIndicator%2ChideConversionTab%2ChideNewULSVariantsList-pagestyles%2Cilhpp-initial-pagestyles%2Clarge-font%2CmetaBox-pagestyles%2Ctext-spacing&only=styles&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=site.styles&only=styles&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?modules=skins.vector.icons&image=menu&format=original&lang=zh-tw&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=startup&only=scripts&raw=1&skin=vector-2022",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?modules=skins.vector.icons&image=language&variant=progressive&format=original&lang=zh-tw&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?modules=skins.vector.icons&image=verticalEllipsis&format=original&lang=zh-tw&skin=vector-2022&version=1dgu9",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.gadget.AdvancedSiteNotices%2CDefaultSummaries%2CDifflink%2CEditCommon%2CEdittools-refToolbar%2CHanAssist%2CNavFrame%2CVariantAlly%2CcollapsibleTables%2Cedit0%2ChideNewULSVariantsList%2Cilhpp%2CmetaBox%2CnoteTA%2Cpseudonamespace-UI%2CscrollUpButton%2Cswitcher%2Cunihan-helper%2Cwarn-archive-today&skin=vector-2022&version=faglr",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.visualEditor.core.utils.parsing%7Cext.visualEditor.desktopArticleTarget.init%7Cext.visualEditor.progressBarWidget%2CsupportCheck%2CtargetLoader%2CtempWikitextEditorWidget%2Ctrack%2Cve&skin=vector-2022&version=hyfpf",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.CodeMirror.init%7Cext.centralNotice.geoIP%7Cext.centralauth.centralautologin%7Cext.charinsert%2CeventLogging%2CnavigationTiming%2Cpopups%2CreaderExperiments%2FpreferredSources%2CtestKitchen%2CwikimediaEvents%7Cext.checkUser.clientHints%7Cext.cx.eventlogging.campaigns%7Cext.echo.centralauth%7Cext.eventLogging.metricsPlatform%7Cext.uls.common%2Ci18n%2Cinterface%2Clanguagenames%2Cmediawiki%2Cmessages%2Cpreferences%2Cwebfonts%7Cext.urlShortener.toolbar%7Cext.wikimediaCustomizations.donor%2CdonorAccountCreation%7Cext.wikimediaEvents.testKitchen%7Cjquery%2Coojs%2Coojs-ui-core%2Coojs-ui-windows%2Csite%7Cjquery.client%2Ci18n%2CmakeCollapsible%2CtextSelection%2Culs%7Cjquery.makeCollapsible.styles%7Cjquery.uls.data%2Cgrid%7Cmediawiki.String%2CTitle%2Capi%2Cbase%2Ccldr%2Ccookie%2Cexperiments%2Chelplink%2CjqueryMsg%2Clanguage%2Crouter%2Cstorage%2Cuser%2Cutil%2CvisibleTimeout%7Cmediawiki.action.edit.collapsibleFooter%7Cmediawiki.editfont.styles%7Cmediawiki.libs.pluralruleparser%7Cmediawiki.page.ready%7Cmediawiki.page.watch.ajax%7Cmmv.bootstrap%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui-windows.icons%7Coojs-ui.styles.indicators%7Cskins.vector.clientPreferences%2Cjs%7Cskins.vector.icons.js%7Cwikibase.databox.fromWikidata&skin=vector-2022&version=x4tnx",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.wikiEditor&skin=vector-2022&version=vuf93",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.visualEditor.switching&skin=vector-2022&version=zk5n4",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=oojs-ui%2Coojs-ui-toolbars%7Coojs-ui-toolbars.icons%7Coojs-ui.styles.icons-accessibility&skin=vector-2022&version=rffsx",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.visualEditor.welcome&skin=vector-2022&version=17mip",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=ext.centralauth.ForeignApi%7Cext.cite.referencePreviews%7Cext.math.popup%7Cext.popups.main%7Cmediawiki.ForeignApi%7Cmediawiki.ForeignApi.core&skin=vector-2022&version=1fir1",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=jquery.ui%7Cmediawiki.language.specialCharacters%7Cmediawiki.template%2Cwidgets%7Cmediawiki.widgets.styles%7Coojs-ui-widgets%7Coojs-ui-widgets.icons%7Coojs-ui.styles.icons-content%2Cicons-editing-advanced%2Cicons-editing-citation%2Cicons-editing-core%2Cicons-editing-list%2Cicons-editing-styling%2Cicons-media&skin=vector-2022&version=11fq1",
+                    "status": 200
+                },
+                {
+                    "url": "https://zh.wikipedia.org/w/load.php?lang=zh-tw&modules=%40wikimedia%2Fcodex%2Ccodex-styles%2Cvue&skin=vector-2022&version=1i90k",
+                    "status": 200
+                }
+            ],
+            "pageErrors": [],
+            "writes": [],
+            "dialogs": [
+                {
+                    "className": "cdx-dialog cdx-dialog--dividers cdx-dialog--fixed-height cdx-dialog--fixed-height-custom kanade-source-editor-source-manager",
+                    "bodyScrollTop": 0
+                }
+            ]
+        }
+    },
+    "failures": [],
+    "browserVersion": "153.0.8010.12"
+}

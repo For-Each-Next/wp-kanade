@@ -1,0 +1,189 @@
+/**
+ * @file src/source-editor/features/source-manager/dialogs/main-dialog.css
+ * Purpose: Lay out the source lookup, filters, and reference table.
+ *
+ * Contents: Layout and accessible labels.
+ */
+
+.kanade-source-editor-source-manager__source-lookup-controls,
+.kanade-source-editor-source-manager__tool-launchers {
+    display: grid;
+    gap: var(--spacing-75, 12px);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.kanade-source-editor-source-manager__sources,
+.kanade-source-editor-source-manager__source-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-150, 24px);
+}
+
+.kanade-source-editor-source-manager__sources > p,
+.kanade-source-editor-source-manager__source-filters > :is(form, .cdx-field),
+.kanade-source-editor-source-manager__filter-controls > .cdx-field {
+    margin: 0;
+}
+
+.kanade-source-editor-source-manager__source-filters {
+    max-inline-size: var(--size-4000, 640px);
+}
+
+.kanade-source-editor-source-manager__sources,
+.kanade-source-editor-source-manager__tools {
+    padding-block-start: var(--spacing-150, 24px);
+}
+
+.kanade-source-editor-source-manager__filter-controls {
+    display: grid;
+    gap: var(--spacing-100, 16px);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.kanade-source-editor-source-manager__source-reference,
+.kanade-source-editor-source-manager__source-reference-name,
+.kanade-source-editor-source-manager__source-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__source-reference-name,
+.kanade-source-editor-source-manager__source-details {
+    display: block;
+}
+
+.kanade-source-editor-source-manager__sub-reference-details {
+    display: block;
+    color: var(--color-subtle, #54595d);
+    font-size: var(--font-size-small, 0.875rem);
+}
+
+.kanade-source-editor-source-manager__source-metadata {
+    display: flex;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: var(--spacing-25, 4px);
+    margin-block-start: var(--spacing-25, 4px);
+}
+
+.cdx-button.kanade-source-editor-source-manager__source-metadata-chip {
+    max-inline-size: 100%;
+    border-radius: var(--border-radius-pill, 9999px);
+    font-size: var(--font-size-small, 0.875rem);
+    font-weight: normal;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    user-select: text;
+}
+
+.kanade-source-editor-source-manager__visually-hidden {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.kanade-source-editor-source-manager__source-details {
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__source-table
+    .kanade-source-editor-source-manager__source-actions {
+    flex-wrap: nowrap;
+    gap: var(--spacing-25, 4px);
+    justify-content: end;
+}
+
+.kanade-source-editor-source-manager__source-table table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.kanade-source-editor-source-manager__source-table :is(th, td) {
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__source-table thead th {
+    background: var(--background-color-neutral-subtle, #f8f9fa);
+    color: var(--color-subtle, #54595d);
+    font-size: var(--font-size-small, 0.875rem);
+}
+
+.kanade-source-editor-source-manager__source-table td:last-child {
+    padding-inline: var(--spacing-25, 4px);
+}
+
+.kanade-source-editor-source-manager__reference-reuse-name {
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__reference-reuse-name > small {
+    display: block;
+}
+
+.kanade-source-editor-source-manager__reference-reuse-preview > code {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__tools,
+.kanade-source-editor-source-manager__tool-section,
+.kanade-source-editor-source-manager__reference-reuse-preview {
+    display: grid;
+    gap: var(--spacing-100, 16px);
+}
+
+.kanade-source-editor-source-manager__tools {
+    gap: var(--spacing-150, 24px);
+}
+
+.kanade-source-editor-source-manager__tool-section h3,
+.kanade-source-editor-source-manager__section-heading {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--font-size-medium, 1rem);
+}
+
+.kanade-source-editor-source-manager__source-lookup-controls > .cdx-button,
+.kanade-source-editor-source-manager__tool-launchers > .cdx-button,
+.kanade-source-editor-source-manager__tool-section > .cdx-button {
+    justify-self: start;
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+    .kanade-source-editor-source-manager__source-lookup-controls > .cdx-button,
+    .kanade-source-editor-source-manager__tool-launchers > .cdx-button,
+    .kanade-source-editor-source-manager__tool-section > .cdx-button {
+        justify-self: stretch;
+        max-inline-size: none;
+    }
+}
+
+@media (max-width: 479px) {
+    .kanade-source-editor-source-manager__source-table {
+        --kanade-source-editor-source-actions-width: 4.25rem;
+    }
+
+    .kanade-source-editor-source-manager__source-table
+        .cdx-table__table
+        :is(th, td) {
+        padding-inline: var(--spacing-50, 8px);
+    }
+
+    .kanade-source-editor-source-manager__source-table
+        .cdx-table__table
+        :is(th, td):last-child {
+        padding-inline: var(--spacing-25, 4px);
+    }
+
+    .kanade-source-editor-source-manager__source-table
+        .kanade-source-editor-source-manager__source-actions {
+        flex-wrap: wrap;
+    }
+}

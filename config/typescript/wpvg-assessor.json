@@ -1,0 +1,9 @@
+{
+    "extends": "../../tsconfig.json",
+    "include": [
+        "../../src/wpvg-assessor/**/*.ts",
+        "../../src/wpvg-assessor/**/*.vue",
+        "../../tests/wpvg-assessor/**/*.ts"
+    ],
+    "exclude": []
+}

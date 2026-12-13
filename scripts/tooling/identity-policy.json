@@ -1,0 +1,151 @@
+{
+    "identities": [
+        ["azusa"],
+        ["wp", "gadgets"],
+        ["wpg-"],
+        ["wpgSourceEditor"],
+        ["wpgRevCopy"],
+        ["wpgQuickAccess"],
+        ["__wpg_"],
+        ["wik", "ed", "lite"],
+        ["wik", "ed"],
+        ["citation", "formatter"],
+        ["vg", "page", "assessor"],
+        ["mediawiki", "gadgets"]
+    ],
+    "exceptions": [
+        {
+            "id": "external-attribution",
+            "paths": ["README.md", "docs/source-editor/README.md"],
+            "fragment": "Source Editor builds on [Cacycle's wikEd](https://en.wikipedia.org/wiki/User:Cacycle/wikEd).",
+            "reason": "Retains the credited external highlighter and its source URL."
+        },
+        {
+            "id": "external-attribution",
+            "paths": [
+                "dist/kanade-source-editor.user.js",
+                "dist/kanade-source-editor.min.js",
+                "dist/kanade.user.js",
+                "dist/kanade.min.js",
+                "tools/source-editor.mjs",
+                "dist/kanade-standalone.user.js"
+            ],
+            "fragment": "Based on Cacycle's wikEd: https://en.wikipedia.org/wiki/User:Cacycle/wikEd",
+            "reason": "Retains the external highlighter attribution in registered metadata and generated artifacts."
+        },
+        {
+            "id": "host-editor-ownership",
+            "paths": ["src/source-editor/types/globals.d.ts"],
+            "fragment": "wikEd?: {",
+            "reason": "Declares the external editor instance so the host retains ownership."
+        },
+        {
+            "id": "host-editor-ownership",
+            "paths": ["src/source-editor/types/globals.d.ts"],
+            "fragment": "useWikEd?: boolean;",
+            "reason": "Declares the external editor activation flag used for ownership checks."
+        },
+        {
+            "id": "host-editor-ownership",
+            "paths": [
+                "src/source-editor/platform/mediawiki/formatter-editor.ts",
+                "dist/kanade-source-editor.user.js",
+                "dist/kanade-source-editor.min.js",
+                "dist/kanade.user.js",
+                "dist/kanade.min.js",
+                "dist/kanade-standalone.user.js"
+            ],
+            "fragment": "window.wikEd?.useWikEd",
+            "reason": "Rejects formatter writes behind an externally owned editing surface."
+        },
+        {
+            "id": "editor-interoperability",
+            "paths": [
+                "src/library/mediawiki-edit-box/index.ts",
+                "tests/library/mediawiki-edit-box.test.ts",
+                "tests/source-editor/edit-box.test.ts",
+                "tests/source-editor/editor-backend.test.ts",
+                "docs/architecture.md",
+                "dist/kanade-source-editor.user.js",
+                "dist/kanade-source-editor.min.js",
+                "dist/kanade.user.js",
+                "dist/kanade.min.js",
+                "dist/kanade-standalone.user.js"
+            ],
+            "fragment": "mediawiki-gadgets.edit-box-backend",
+            "reason": "Preserves the neutral symbol shared with external host editor consumers."
+        },
+        {
+            "id": "assessor-edit-attribution",
+            "paths": [
+                "src/wpvg-assessor/config/edit-attribution.ts",
+                "tests/wpvg-assessor/assessment-summary.test.ts",
+                "tests/wpvg-assessor/i18n.test.ts",
+                "tests/wpvg-assessor/new-page-summary.test.ts",
+                "tests/wpvg-assessor/save-assessment.test.ts",
+                "tests/wpvg-assessor/staged-assessments.test.ts",
+                "dist/wpvg-assessor.user.js",
+                "dist/wpvg-assessor.min.js",
+                "dist/kanade.user.js",
+                "dist/kanade.min.js",
+                "dist/kanade-wpvg-assessor.user.js",
+                "dist/kanade-wpvg-assessor.min.js",
+                "dist/kanade-standalone.user.js"
+            ],
+            "fragment": ":m:User:For Each ... Next/global.js/vg page assessor.js",
+            "reason": "Preserves the on-wiki source link used in Article Assessor edit summaries."
+        },
+        {
+            "id": "citation-capability-path",
+            "paths": [
+                "src/source-editor/domain/api.ts",
+                "src/source-editor/domain/citation-formatter.ts",
+                "tests/source-editor/sub-references.test.ts",
+                "tests/source-editor/reference-namespaces.test.ts",
+                "tests/source-editor/reference-formatter.test.ts",
+                "docs/source-editor/architecture.md",
+                "dist/kanade-source-editor.user.js",
+                "dist/kanade.user.js",
+                "dist/kanade-standalone.user.js"
+            ],
+            "fragment": "citation-formatter.ts",
+            "reason": "Names the current citation transformation capability rather than a product identity."
+        },
+        {
+            "id": "citation-capability-path",
+            "paths": ["src/source-editor/domain/citation-formatter.ts"],
+            "fragment": "src/source-editor/domain/citation-formatter.ts",
+            "reason": "Keeps the functional module filename and its source header."
+        },
+        {
+            "id": "capture-evidence",
+            "paths": ["docs/source-editor/images/live-captures.json"],
+            "fragment": "\"className\": \"cdx-dialog cdx-dialog--dividers cdx-dialog--fixed-height cdx-dialog--fixed-height-custom wiked-lite-dialog\"",
+            "reason": "Preserves the exact DOM classes observed in the capture."
+        },
+        {
+            "id": "capture-evidence",
+            "paths": ["docs/source-editor/images/live-captures.json"],
+            "fragment": "\"id\": \"azusa\"",
+            "reason": "Preserves an action identifier recorded in the capture."
+        },
+        {
+            "id": "capture-evidence",
+            "paths": ["docs/source-editor/images/live-captures.json"],
+            "fragment": "\"id\": \"azusa-tools\"",
+            "reason": "Preserves an action identifier recorded in the capture."
+        },
+        {
+            "id": "capture-evidence",
+            "paths": ["docs/source-editor/images/live-captures.json"],
+            "fragment": "locator('.wiked-lite-dialog')",
+            "reason": "Preserves the exact failed locator in the recorded capture error."
+        },
+        {
+            "id": "capture-evidence",
+            "paths": ["docs/source-editor/images/live-captures.json"],
+            "fragment": "\"className\": \"cdx-dialog cdx-dialog--fixed-height cdx-dialog--fixed-height-custom wpg-source-editor-dialog\"",
+            "reason": "Preserves the exact DOM classes observed in the capture."
+        }
+    ]
+}

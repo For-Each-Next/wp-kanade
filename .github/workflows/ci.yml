@@ -1,0 +1,18 @@
+name: Verify Kanade
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: For-Each-Next/wp/.github/workflows/browser.yml@a481f3c8500a48de81872ec4311374237276fe8d
+    with:
+      node-version: '26'
+      install-browser: true
+      artifact-path: ''
+      verify-script: verify

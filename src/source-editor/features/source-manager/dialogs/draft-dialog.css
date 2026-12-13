@@ -1,0 +1,347 @@
+/**
+ * @file src/source-editor/features/source-manager/dialogs/draft-dialog.css
+ * Purpose: Stack citation fields above their source preview.
+ * Contents: Responsive table, value states, and wikitext.
+ */
+
+.kanade-source-editor-source-manager__draft-editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-150, 24px);
+    min-width: 0;
+}
+
+.kanade-source-editor-source-manager__original-source {
+    min-width: 0;
+}
+
+.kanade-source-editor-source-manager__original-source pre {
+    max-width: 100%;
+    overflow: auto;
+}
+
+.kanade-source-editor-source-manager__parameter-table-actions {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-75, 12px);
+    min-width: 0;
+}
+
+.kanade-source-editor-source-manager__template-field {
+    min-inline-size: 0;
+    max-inline-size: var(--size-1200, 12rem);
+}
+
+.kanade-source-editor-source-manager__template-field
+    :is(.cdx-select-vue, .cdx-combobox) {
+    inline-size: 100%;
+}
+
+.kanade-source-editor-source-manager__template-field .cdx-select-vue__handle,
+.kanade-source-editor-source-manager__template-field .cdx-combobox__input,
+.kanade-source-editor-source-manager__parameter-name
+    .cdx-combobox__input.cdx-text-input {
+    min-inline-size: 0;
+}
+
+.kanade-source-editor-source-manager__parameter-table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.kanade-source-editor-source-manager__parameter-table caption {
+    padding-block-end: var(--spacing-100, 16px);
+    text-align: start;
+}
+
+.kanade-source-editor-source-manager__parameter-name-column {
+    width: 10.75rem;
+}
+
+.kanade-source-editor-source-manager__parameter-action-column {
+    width: var(--size-400, 4rem);
+}
+
+.kanade-source-editor-source-manager__parameter-table th,
+.kanade-source-editor-source-manager__parameter-table td {
+    padding: var(--spacing-75, 12px);
+    text-align: start;
+    vertical-align: top;
+    border-block-end: var(--border-width-base, 1px) solid
+        var(--border-color-subtle, #c8ccd1);
+}
+
+.kanade-source-editor-source-manager__parameter-table
+    .kanade-source-editor-source-manager__parameter-toolbar {
+    padding: 0 0 var(--spacing-75, 12px);
+    border: 0;
+}
+
+.kanade-source-editor-source-manager__parameter-table th {
+    background: var(--background-color-neutral-subtle, #f8f9fa);
+    color: var(--color-subtle, #54595d);
+    font-size: var(--font-size-small, 0.875rem);
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__parameter-action-cell,
+.kanade-source-editor-source-manager__parameter-table th:last-child {
+    padding-inline: var(--spacing-25, 4px);
+    text-align: center;
+}
+
+.kanade-source-editor-source-manager__parameter-row--reference-name {
+    background: var(--background-color-warning-subtle, #fef6e7);
+    box-shadow: inset 3px 0 var(--border-color-warning, #ab7f2a);
+}
+
+.kanade-source-editor-source-manager__parameter-row--author-change {
+    background: var(--background-color-progressive-subtle, #eaf3ff);
+}
+
+.kanade-source-editor-source-manager__parameter-name {
+    width: 100%;
+    min-inline-size: 0;
+}
+
+.kanade-source-editor-source-manager__parameter-name input {
+    font-family: monospace;
+    font-size: var(--font-size-small, 0.875rem);
+}
+
+.kanade-source-editor-source-manager__parameter-value .cdx-field__control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.kanade-source-editor-source-manager__parameter-value .cdx-text-area {
+    min-inline-size: 0;
+}
+
+.kanade-source-editor-source-manager__parameter-value
+    textarea.cdx-text-area__textarea {
+    min-block-size: var(--min-size-interactive-pointer, 32px);
+    max-block-size: 7.5rem;
+    overflow-y: auto;
+    resize: none;
+}
+
+.kanade-source-editor-source-manager__parameter-value--with-alias,
+.kanade-source-editor-source-manager__parameter-value-display {
+    grid-area: 1 / 1;
+}
+
+.kanade-source-editor-source-manager__parameter-value-display {
+    position: relative;
+    padding: 5px 9px;
+    pointer-events: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+    line-height: var(--line-height-medium, 1.625rem);
+}
+
+.kanade-source-editor-source-manager__parameter-value-display em {
+    margin-inline-start: var(--spacing-100, 16px);
+    font-size: var(--font-size-small, 0.875rem);
+    color: var(--color-subtle, #54595d);
+}
+
+.kanade-source-editor-source-manager__parameter-value:not(:focus-within)
+    .kanade-source-editor-source-manager__parameter-value--with-alias
+    .cdx-text-area__textarea {
+    min-block-size: 100%;
+    max-block-size: none;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.kanade-source-editor-source-manager__parameter-value:focus-within
+    .kanade-source-editor-source-manager__parameter-value-display {
+    display: none;
+}
+
+.kanade-source-editor-source-manager__parameter-menu {
+    display: inline-flex;
+}
+
+@media (min-width: 640px) {
+    .cdx-dialog.kanade-source-editor-source-manager__source-copy-dialog {
+        max-inline-size: 48rem;
+    }
+}
+
+.kanade-source-editor-source-manager__source-copy-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+}
+
+.kanade-source-editor-source-manager__source-copy-name-column {
+    inline-size: 8.5rem;
+}
+
+.kanade-source-editor-source-manager__source-copy-mode-column {
+    inline-size: 14rem;
+}
+
+.kanade-source-editor-source-manager__source-copy-table :is(th, td) {
+    padding: var(--spacing-50, 8px) var(--spacing-75, 12px);
+    border-block-end: var(--border-width-base, 1px) solid
+        var(--border-color-subtle, #c8ccd1);
+    text-align: start;
+    vertical-align: top;
+}
+
+.kanade-source-editor-source-manager__source-copy-table thead th {
+    background: var(--background-color-neutral-subtle, #f8f9fa);
+    color: var(--color-subtle, #54595d);
+}
+
+.kanade-source-editor-source-manager__source-copy-value {
+    white-space: pre-wrap;
+}
+
+.kanade-source-editor-source-manager__source-copy-key {
+    color: var(--color-subtle, #54595d);
+}
+
+.kanade-source-editor-source-manager__source-copy-table .cdx-select-vue {
+    inline-size: 100%;
+}
+
+.kanade-source-editor-source-manager__source-copy-table
+    .cdx-select-vue__handle {
+    min-inline-size: 0;
+}
+
+@media (max-width: 639px) {
+    .kanade-source-editor-source-manager__source-copy-table,
+    .kanade-source-editor-source-manager__source-copy-table tbody {
+        display: block;
+    }
+
+    .kanade-source-editor-source-manager__source-copy-table
+        :is(thead, colgroup) {
+        display: none;
+    }
+
+    .kanade-source-editor-source-manager__source-copy-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-50, 8px);
+        padding-block: var(--spacing-75, 12px);
+        border-block-end: var(--border-width-base, 1px) solid
+            var(--border-color-subtle, #c8ccd1);
+    }
+
+    .kanade-source-editor-source-manager__source-copy-table :is(th, td) {
+        padding: 0;
+        border: 0;
+    }
+}
+
+.kanade-source-editor-source-manager__source-preview-section {
+    min-width: 0;
+}
+
+.kanade-source-editor-source-manager__source-preview-section h3 {
+    margin: 0 0 var(--spacing-100, 16px);
+    padding: 0;
+    border: 0;
+    font-size: var(--font-size-medium, 1rem);
+}
+
+.kanade-source-editor-source-manager__source-preview {
+    margin: 0;
+    padding: var(--spacing-75, 12px);
+    max-height: 64vh;
+    min-inline-size: 0;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    direction: ltr;
+    text-align: start;
+    background: var(--background-color-interactive-subtle, #f8f9fa);
+    border: var(--border-width-base, 1px) solid
+        var(--border-color-muted, #dadde3);
+    border-radius: var(--border-radius-base, 2px);
+    font: var(--font-size-small, 0.875rem) / 1.65 monospace;
+}
+
+.kanade-source-editor-source-manager__source-preview--alias,
+.kanade-source-editor-source-manager__source-preview--parameter {
+    color: var(--color-subtle, #54595d);
+}
+
+.kanade-source-editor-source-manager__source-preview--alias {
+    font-style: italic;
+}
+
+.kanade-source-editor-source-manager__source-preview > code {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    word-break: normal;
+}
+
+@media (max-width: 960px) {
+    .kanade-source-editor-source-manager__source-preview {
+        max-height: none;
+    }
+}
+
+@media (max-width: 639px) {
+    .kanade-source-editor-source-manager__template-field {
+        max-inline-size: none;
+    }
+}
+
+@container (max-width: 45rem) {
+    .kanade-source-editor-source-manager__parameter-action-label {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .kanade-source-editor-source-manager__parameter-table,
+    .kanade-source-editor-source-manager__parameter-table caption,
+    .kanade-source-editor-source-manager__parameter-table thead,
+    .kanade-source-editor-source-manager__parameter-table thead tr,
+    .kanade-source-editor-source-manager__parameter-toolbar,
+    .kanade-source-editor-source-manager__parameter-table tbody {
+        display: block;
+    }
+
+    .kanade-source-editor-source-manager__parameter-table
+        .kanade-source-editor-source-manager__parameter-headings,
+    .kanade-source-editor-source-manager__parameter-table colgroup {
+        display: none;
+    }
+
+    .kanade-source-editor-source-manager__parameter-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--spacing-25, 4px);
+        border-block-end: var(--border-width-base, 1px) solid
+            var(--border-color-subtle, #c8ccd1);
+    }
+
+    .kanade-source-editor-source-manager__parameter-row td {
+        min-inline-size: 0;
+        border: 0;
+    }
+
+    .kanade-source-editor-source-manager__parameter-value-cell {
+        grid-column: 1 / -1;
+    }
+
+    .kanade-source-editor-source-manager__parameter-action-cell {
+        grid-area: 1 / 2;
+    }
+}

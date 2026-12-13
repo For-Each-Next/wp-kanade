@@ -1,0 +1,125 @@
+/**
+ * @file src/source-editor/features/formatter/dialog.css
+ * Purpose: Stack formatter controls within the default Codex dialog.
+ *
+ * Contents: Layout and accessible labels.
+ */
+
+.kanade-source-editor-dialog .kanade-source-editor-dialog__controls,
+.kanade-source-editor-dialog .kanade-source-editor-dialog__section,
+.kanade-source-editor-dialog .kanade-source-editor-dialog__fields > * {
+    min-inline-size: 0;
+}
+
+.kanade-source-editor-dialog .kanade-source-editor-dialog__example {
+    margin: 0;
+    padding: var(--spacing-75, 12px);
+    background: var(--background-color-interactive-subtle, #f8f9fa);
+    border: var(--border-width-base, 1px) solid
+        var(--border-color-muted, #dadde3);
+    border-radius: var(--border-radius-base, 2px);
+}
+
+.kanade-source-editor-dialog .kanade-source-editor-dialog__example pre {
+    margin: var(--spacing-100, 16px) 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.kanade-source-editor-dialog .kanade-source-editor-dialog__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.kanade-source-editor-dialog__formatting-groups,
+.kanade-source-editor-dialog__fields,
+.kanade-source-editor-dialog__options,
+.kanade-source-editor-dialog__footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-100, 16px);
+}
+
+.kanade-source-editor-dialog__formatting-groups {
+    gap: var(--spacing-150, 24px);
+    padding-block-start: var(--spacing-150, 24px);
+}
+
+.kanade-source-editor-dialog__options {
+    gap: var(--spacing-75, 12px);
+}
+
+.kanade-source-editor-dialog__options > .cdx-checkbox {
+    margin-block-end: 0;
+}
+
+.kanade-source-editor-dialog__fields > .cdx-field,
+.kanade-source-editor-dialog__formatting-groups > .cdx-field {
+    margin-block-start: 0;
+}
+
+.kanade-source-editor-dialog__dependent {
+    margin-block-start: var(--spacing-100, 16px);
+    margin-inline-start: var(--spacing-100, 16px);
+}
+
+.kanade-source-editor-dialog__intro {
+    margin: 0;
+}
+
+.kanade-source-editor-dialog__fields > .cdx-button {
+    justify-self: start;
+}
+
+.kanade-source-editor-dialog .kanade-source-editor-dialog__feedback,
+.kanade-source-editor-dialog .kanade-source-editor-dialog__progress {
+    display: grid;
+    gap: var(--spacing-50, 8px);
+}
+
+.kanade-source-editor-dialog .kanade-source-editor-dialog__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: var(--spacing-75, 12px);
+}
+
+.kanade-source-editor-dialog .kanade-source-editor-dialog__more {
+    margin-inline-end: auto;
+}
+
+@media (max-width: 639px) {
+    .kanade-source-editor-dialog
+        .cdx-field
+        > .cdx-label:not(.cdx-label--visually-hidden) {
+        padding-block-end: var(--spacing-50, 8px);
+    }
+
+    .kanade-source-editor-dialog__fields > .cdx-button {
+        justify-self: stretch;
+        max-inline-size: none;
+    }
+
+    .kanade-source-editor-dialog .kanade-source-editor-dialog__actions {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .kanade-source-editor-dialog .kanade-source-editor-dialog__primary,
+    .kanade-source-editor-dialog .kanade-source-editor-dialog__save {
+        grid-column: 1 / -1;
+        white-space: normal;
+    }
+
+    .kanade-source-editor-dialog .kanade-source-editor-dialog__cancel {
+        justify-self: end;
+    }
+}
