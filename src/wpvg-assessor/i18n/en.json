@@ -31,7 +31,7 @@
     "batch.articlePosition": "Article {position}: {title}",
     "batch.class": "Article class",
     "batch.skip": "Skip",
-    "batch.saveAndContinue": "Save and continue",
+    "batch.importanceHelp": "Choose an importance to save in the background and continue immediately. Skip leaves the article unchanged.",
     "batch.englishSuggestion": "English Wikipedia rates this article {importance}",
     "batch.importanceUnavailable": "This page already has a rating or the Video games banner could not be identified. Skip to continue.",
     "batch.importanceConflict": "The Video games banner or its importance changed after review.",

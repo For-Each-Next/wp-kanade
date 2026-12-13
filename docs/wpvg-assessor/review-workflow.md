@@ -103,7 +103,9 @@ that class, generates the corresponding lead through the ordinary assessment
 rules, and starts saving the captured lead and summary in the background
 while advancing immediately. Other assessment flags and a manually entered
 summary are preserved. Category saves write only to talk pages and use the
-[same conflict handling](#conflicts-and-failures).
+[same conflict handling](#conflicts-and-failures). Class and importance saves
+share the six-second interval between edit attempts with staged submissions.
+The reader remains available while approved changes wait for their turn.
 
 A failed or uncertain save queues that article after the remaining category
 pages. When it returns, the interface restores the captured exact source and
@@ -123,15 +125,17 @@ On `Category:未知重要度电子游戏条目`, choose **Batch assess importanc
 (**批量评定重要度**). The same category reader shows each article and its
 proposed talk-page lead. If the linked English Wikipedia article has a Low,
 Mid, High, or Top importance from WikiProject Video games, the form
-preselects that value and links to the article. You can choose a different
-value. If the English rating is unavailable, choose a value manually.
+highlights that button and links to the article. The suggestion leaves the
+current lead and edit summary untouched until you choose an importance.
 
-Choose **Save and continue** to update the Video games banner's importance
-and advance, or **Skip** to advance without editing. The reviewed change
-applies to the importance parameter. If the Chinese banner is missing,
+Click any importance button to save that value in the background and advance
+immediately. You can edit the talk-page summary in the review panel before
+choosing. **Skip** advances without editing. If the Chinese banner is missing,
 ambiguous, or already rated, the interface offers **Skip**. The background
-save preserves changes to other talk-page content and reports a conflict
-if a different importance has been assigned since review.
+save preserves changes to other talk-page content and reports a conflict if
+a different importance has been assigned since review. Failed saves return
+with their captured lead and summary. Click the same importance to retry or
+choose another value.
 
 ## New-page-list archiving
 

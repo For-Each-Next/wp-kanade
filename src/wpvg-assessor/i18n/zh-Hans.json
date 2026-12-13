@@ -31,7 +31,7 @@
     "batch.articlePosition": "第{position}个条目：{title}",
     "batch.class": "条目评级",
     "batch.skip": "跳过",
-    "batch.saveAndContinue": "保存并继续",
+    "batch.importanceHelp": "选择重要度后，系统会在后台保存并立即显示下一个条目。跳过不会更改条目。",
     "batch.englishSuggestion": "英文维基百科评为{importance}",
     "batch.importanceUnavailable": "此页已有评级，或无法识别电子游戏专题横幅。请跳过此页。",
     "batch.importanceConflict": "电子游戏专题横幅或其重要度在审阅后已发生变化。",

@@ -17,10 +17,11 @@ open Article Assessor on the wiki.
   drafts and new-page registrations before saving.
   [Assessment and batch submission](review-workflow.md#background-drafts-and-batch-submission)
 - On the unassessed video-game category, choose **Batch assess articles**.
-  Choosing a class saves immediately and advances.
+  Choose a class to save in the background and advance to the next article.
   [Category assessment](review-workflow.md#category-assessment)
 - On `Category:未知重要度电子游戏条目`, choose **Batch assess importance**.
-  Review or change the suggested importance, then save and continue.
+  The tool highlights the button that matches the English Wikipedia rating
+  when available. Choose an importance to save in the background and advance.
   [Importance assessment](review-workflow.md#importance-assessment)
 - On `WikiProject:电子游戏/新进条目`, open **Archive tool** to review the
   proposed list and archive edits. [Archiving](review-workflow.md#new-page-list-archiving)

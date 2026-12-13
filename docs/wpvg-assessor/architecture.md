@@ -84,12 +84,14 @@ source. A quota retry may reclaim the creation-date cache. See the
 [storage inventory](../maintenance.md#article-assessor) and
 [reset procedure](review-workflow.md#clear-local-storage).
 
-The batch workflow in `app/workflows/save-assessment.ts` writes registration first,
-uses `app/workflows/save-talk-assessment.ts` for each changed lead, and clears finished
-drafts. Category submissions use the same talk-page save workflow. Edit
-requests, including retries, start at least six seconds after the previous
-request finishes. A validated pacing timestamp coordinates tabs. If writing
-it fails, the lock stays held through the remaining interval.
+Staged submission writes registration first, uses the talk-page save workflow
+for each changed lead, and clears finished drafts. Class and importance category
+submissions use that same talk-page workflow. All three paths acquire the same
+wiki and account lock for submission and share the edit pacing enforced at the
+MediaWiki request boundary. Edit attempts, including conflict retries, start
+at least six seconds after the previous request finishes. A validated pacing
+timestamp in browser storage coordinates tabs. When the timestamp cannot be
+shared, the lock stays held through the remaining interval.
 
 Default edit summaries use English. Preserve custom summaries and send the
 reviewed talk-page summary with the confirmed write. The
@@ -129,8 +131,11 @@ Closing frees the interface while pending saves finish.
 Importance sessions read the Chinese article's English language link and
 query the English article's Video games project assessment with an anonymous
 MediaWiki request. The adapter accepts only Low, Mid, High, or Top. Missing
-links, unrecognized ratings, and lookup errors leave the selection open for
-manual entry. These lookups run within the usual preview preloads.
+links, unrecognized ratings, and lookup errors leave every button at its
+default weight. These lookups run within the usual preview preloads. A known
+English rating highlights the corresponding action. Clicking an importance
+button captures the chosen change and starts a background save before
+advancing, using the same navigation and recovery as class assessment.
 
 The importance review validates a single recognizable Chinese Video games
 banner with unknown or unset importance and changes that parameter in place.

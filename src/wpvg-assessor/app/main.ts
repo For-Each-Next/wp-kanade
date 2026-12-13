@@ -34,6 +34,7 @@ import { createEnglishImportanceReader } from '../platform/mediawiki/english-imp
 import { createCategoryAssessmentWorkflow } from './workflows/category-assessment.ts';
 import { createAssessmentStateLoader } from './workflows/assessment-state.ts';
 import { createReviewedAssessmentSaveWorkflow } from './workflows/save-assessment.ts';
+import { withPacedAssessmentEdits } from './workflows/edit-pacing.ts';
 import { getArticlePreviewStyles } from '../platform/browser/article-preview-styles.ts';
 
 const STARTUP_KEY = Symbol.for('sumire.wpvg-assessor.startup');
@@ -137,6 +138,7 @@ function initialize(wiki: typeof mw, page: Window): Promise<boolean> {
         logger: logger.child('workflow.assessment-save'),
         saveTalkAssessment,
     });
+    const categoryLogger = logger.child('workflow.category');
     const staging = createAssessmentStagingWorkflow(
         {
             changedBatchMessage: () => msg('dialog.batchChanged'),
@@ -171,7 +173,15 @@ function initialize(wiki: typeof mw, page: Window): Promise<boolean> {
                 loadAssessmentState,
                 async saveReviewedAssessment(state, review) {
                     try {
-                        return await saveReviewedAssessment(state, review);
+                        return await withPacedAssessmentEdits(
+                            session,
+                            categoryLogger,
+                            (paceApi) =>
+                                saveReviewedAssessment(
+                                    { ...state, api: paceApi(state.api) },
+                                    review,
+                                ),
+                        );
                     } finally {
                         cache.invalidate();
                     }
@@ -189,7 +199,7 @@ function initialize(wiki: typeof mw, page: Window): Promise<boolean> {
                     });
                 },
                 resolveTitle: (title) => wiki.Title.newFromText(title),
-                logger: logger.child('workflow.category'),
+                logger: categoryLogger,
             }),
             createDialogPageContext: () => createDialogPageContext(wiki),
             getArticlePreviewStyles,

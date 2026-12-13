@@ -6,6 +6,7 @@
  */
 
 import type { DialogSnapshot } from '../../domain/assessment-snapshot.ts';
+import { ASSESSMENT_EDIT_INTERVAL_MS } from '../../config/edit-pacing.ts';
 import type {
     AssessmentSessionData,
     AssessmentSessionStore,
@@ -99,7 +100,7 @@ export function createAssessmentSessionStore(
         const timestamp = Number(value);
         // Disposable pacing data cannot delay a queue indefinitely after corrupt storage.
         return isPositiveSafeInteger(timestamp) &&
-            timestamp <= Date.now() + 6000
+            timestamp <= Date.now() + ASSESSMENT_EDIT_INTERVAL_MS
             ? timestamp
             : 0;
     }
@@ -109,7 +110,9 @@ export function createAssessmentSessionStore(
             throw new TypeError('Invalid batch edit timestamp.');
         MEMORY_QUEUES.set(editTimeKey, String(timestamp));
         try {
-            globalThis.localStorage?.setItem(editTimeKey, String(timestamp));
+            const storage = globalThis.localStorage;
+            if (storage == null) return false;
+            storage.setItem(editTimeKey, String(timestamp));
             return true;
         } catch {
             logger.warn('assessment-session.pacing.write.failed');

@@ -72,27 +72,22 @@ Table of contents:
                                 >
                             </template>
                             <div class="kanade-wpvg-assessor-category-ratings">
-                                <cdx-toggle-button-group
-                                    class="kanade-wpvg-assessor-category-rating-group"
-                                    :aria-label="msg('dialog.importance')"
-                                    :buttons="batchImportanceButtons"
-                                    :model-value="batchImportance"
-                                    :disabled="batchBusy"
-                                    @update:model-value="
-                                        onBatchImportanceChange
-                                    "
-                                />
                                 <cdx-button
-                                    action="progressive"
-                                    weight="primary"
-                                    :disabled="
-                                        batchBusy || batchImportance == null
+                                    v-for="button in batchImportanceButtons"
+                                    :key="button.value"
+                                    :action="
+                                        button.suggested
+                                            ? 'progressive'
+                                            : 'default'
                                     "
-                                    @click="onBatchImportanceSave"
-                                    >{{
-                                        msg('batch.saveAndContinue')
-                                    }}</cdx-button
+                                    :weight="
+                                        button.suggested ? 'primary' : 'normal'
+                                    "
+                                    :disabled="batchBusy"
+                                    @click="onBatchImportance(button.value)"
                                 >
+                                    {{ button.label }}
+                                </cdx-button>
                                 <cdx-button
                                     :disabled="batchBusy"
                                     @click="onBatchAction('Skip')"
@@ -176,8 +171,20 @@ Table of contents:
         </div>
         <template #footer>
             <div class="kanade-wpvg-assessor-category-footer">
-                <p v-if="!isImportanceBatch" class="cdx-dialog__footer__text">
-                    {{ msg('batch.help') }}
+                <p
+                    v-if="
+                        !isImportanceBatch ||
+                        batchArticle?.importance?.editable
+                    "
+                    class="cdx-dialog__footer__text"
+                >
+                    {{
+                        msg(
+                            isImportanceBatch
+                                ? 'batch.importanceHelp'
+                                : 'batch.help',
+                        )
+                    }}
                 </p>
                 <p
                     v-if="batchArticle && batchPendingSaves > 0"

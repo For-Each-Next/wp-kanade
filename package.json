@@ -1,6 +1,6 @@
 {
     "name": "kanade",
-    "version": "2026.1213.9",
+    "version": "2026.1213.10",
     "private": true,
     "type": "module",
     "description": "Tools for editing Wikimedia pages and identifying game review sources.",
@@ -33,7 +33,7 @@
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",
-        "@for-each-next/wp": "git+https://github.com/For-Each-Next/wp.git#a481f3c8500a48de81872ec4311374237276fe8d",
+        "@for-each-next/wp": "git+https://github.com/For-Each-Next/wp.git#f015de1bcff0b211fee26ebb915b53627829799f",
         "@playwright/test": "1.65.1",
         "@types/node": "24.19.4",
         "@vue/compiler-sfc": "3.5.46",

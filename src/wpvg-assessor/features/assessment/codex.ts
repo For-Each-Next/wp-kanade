@@ -37,7 +37,6 @@ const COMPONENT_NAMES = [
     'CdxRadio',
     'CdxTextArea',
     'CdxTextInput',
-    'CdxToggleButtonGroup',
 ] as const;
 
 export type CodexComponents = Record<

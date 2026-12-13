@@ -43,6 +43,10 @@ import {
     buildNewPageListBatchSummary,
     type RegistrationSummaryEntry,
 } from '../../domain/new-page-summary.ts';
+import {
+    type PaceAssessmentApi,
+    withPacedAssessmentEdits,
+} from './edit-pacing.ts';
 
 interface StagingOperations {
     session: AssessmentSessionStore;
@@ -62,57 +66,12 @@ interface StagingOperations {
     logger: Logger;
 }
 
-const BATCH_SAVE_INTERVAL_MS = 6000;
-
-/** Pace actual edit requests, including conflict retries; read requests remain immediate. */
-function createBatchEditApi(
-    api: mw.Api,
-    beforeEdit: (title: string) => Promise<void>,
-    afterEdit: () => void = () => {},
-): mw.Api {
-    return new Proxy(api, {
-        get(target, property) {
-            if (property !== 'postWithToken') {
-                const value: unknown = Reflect.get(target, property);
-                return typeof value === 'function'
-                    ? value.bind(target)
-                    : value;
-            }
-            return async (
-                token: string,
-                params: Parameters<mw.Api['postWithToken']>[1],
-            ) => {
-                if (params.action !== 'edit')
-                    return target.postWithToken(token, params);
-                await beforeEdit(
-                    typeof params.title === 'string' ? params.title : '',
-                );
-                let response;
-                try {
-                    response = await target.postWithToken(token, params);
-                } catch (error) {
-                    try {
-                        afterEdit();
-                    } catch {
-                        /* Preserve the original write failure. */
-                    }
-                    throw error;
-                }
-                afterEdit();
-                return response;
-            };
-        },
-    });
-}
-
 export function createAssessmentStagingWorkflow(
     operations: StagingOperations,
     config: ProjectConfig,
 ): AssessmentStagingWorkflow {
     const { session, logger } = operations;
     let submitting = false;
-    let nextEditAt = 0;
-    let pacingShared = true;
     async function stage(
         state: DialogState,
         review: DialogSaveReview,
@@ -381,26 +340,9 @@ export function createAssessmentStagingWorkflow(
         }
         submitting = true;
         try {
-            return await session.runExclusive(async () => {
-                try {
-                    return await saveBatch(
-                        api,
-                        batch,
-                        reportPhase,
-                        reportProgress,
-                    );
-                } finally {
-                    // A failed disposable timestamp must never reclassify a confirmed edit.
-                    // Keep the lock until its interval expires when it cannot be shared.
-                    if (!pacingShared) {
-                        const remaining = nextEditAt - Date.now();
-                        if (remaining > 0)
-                            await new Promise((resolve) =>
-                                setTimeout(resolve, remaining),
-                            );
-                    }
-                }
-            });
+            return await withPacedAssessmentEdits(session, logger, (paceApi) =>
+                saveBatch(api, batch, reportPhase, reportProgress, paceApi),
+            );
         } finally {
             submitting = false;
         }
@@ -410,6 +352,7 @@ export function createAssessmentStagingWorkflow(
         batch: PreparedAssessmentBatch,
         reportPhase: ReportDialogSavePhase,
         reportProgress: ReportBatchSaveProgress,
+        paceApi: PaceAssessmentApi,
     ) {
         assertBatchCurrent(batch.draftSnapshot);
         let saved = false;
@@ -441,41 +384,13 @@ export function createAssessmentStagingWorkflow(
                 waitSeconds,
             });
         }
-        function postponeNextEdit() {
-            nextEditAt = Date.now() + BATCH_SAVE_INTERVAL_MS;
-            try {
-                pacingShared = session.writeNextEditAt?.(nextEditAt) !== false;
-            } catch {
-                pacingShared = false;
-                logger.warn('batch.pacing.write.failed');
-            }
-        }
-        async function waitForNextEdit(title: string) {
+        const batchApi = paceApi(api, (title, waitSeconds) => {
             currentTitle = title;
-            try {
-                nextEditAt = Math.max(
-                    nextEditAt,
-                    session.readNextEditAt?.() ?? 0,
-                );
-            } catch {
-                logger.warn('batch.pacing.read.failed');
-            }
-            let remaining = nextEditAt - Date.now();
-            while (remaining > 0) {
-                reportProgressState('waiting', Math.ceil(remaining / 1e3));
-                await new Promise((resolve) => {
-                    setTimeout(resolve, Math.min(remaining, 1e3));
-                });
-                remaining = nextEditAt - Date.now();
-            }
-            postponeNextEdit();
-            reportProgressState('saving');
-        }
-        const batchApi = createBatchEditApi(
-            api,
-            waitForNextEdit,
-            postponeNextEdit,
-        );
+            reportProgressState(
+                waitSeconds > 0 ? 'waiting' : 'saving',
+                waitSeconds,
+            );
+        });
         reportProgressState('saving');
         const data = session.read();
         data.drafts = mergeBatchEntries(data.drafts, structuredClone(entries));

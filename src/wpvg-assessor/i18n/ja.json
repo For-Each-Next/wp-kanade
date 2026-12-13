@@ -31,7 +31,7 @@
     "batch.articlePosition": "記事{position}：{title}",
     "batch.class": "記事の品質等級",
     "batch.skip": "スキップ",
-    "batch.saveAndContinue": "保存して次へ",
+    "batch.importanceHelp": "重要度を選ぶとバックグラウンドで保存し、すぐに次の記事へ進みます。スキップすると記事を変更せずに進みます。",
     "batch.englishSuggestion": "英語版ウィキペディアの重要度は「{importance}」",
     "batch.importanceUnavailable": "このページは評価済みか、ビデオゲームのプロジェクトバナーを特定できません。スキップして続けてください。",
     "batch.importanceConflict": "確認後にビデオゲームのプロジェクトバナーまたは重要度が変更されました。",

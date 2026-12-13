@@ -31,7 +31,7 @@
     "batch.articlePosition": "第{position}個條目：{title}",
     "batch.class": "條目評級",
     "batch.skip": "略過",
-    "batch.saveAndContinue": "儲存並繼續",
+    "batch.importanceHelp": "選擇重要度後，系統會在背景儲存並立即顯示下一個條目。略過時會保留原有評級。",
     "batch.englishSuggestion": "英文維基百科評為{importance}",
     "batch.importanceUnavailable": "此頁已有評級，或無法辨識電子遊戲專題橫幅。請略過此頁。",
     "batch.importanceConflict": "電子遊戲專題橫幅或其重要度已在審閱後變更。",

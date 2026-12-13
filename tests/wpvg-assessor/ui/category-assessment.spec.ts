@@ -197,7 +197,7 @@ test('the unassessed category opens the batch article preview and preloads exact
     await expectOnlyCategoryReads(page);
 });
 
-test('the importance category proposes the English rating and saves only the chosen importance', async ({
+test('the importance category highlights the English rating and each choice saves directly', async ({
     page,
 }) => {
     const englishTitle = 'English first game';
@@ -264,25 +264,21 @@ test('the importance category proposes the English rating and saves only the cho
     );
     const mid = dialog.getByRole('button', { name: 'Mid', exact: true });
     const high = dialog.getByRole('button', { name: 'High', exact: true });
-    const save = dialog.getByRole('button', {
-        name: 'Save and continue',
-        exact: true,
-    });
-    await expect(mid).toHaveAttribute('aria-pressed', 'true');
-    await expect(save).toBeEnabled();
-    expect(await reviewSource(page)).toEqual(
-        lead.replace('importance=Unknown', 'importance=Mid'),
-    );
+    await expect(mid).toHaveClass(/\bcdx-button--action-progressive\b/u);
+    await expect(mid).toHaveClass(/\bcdx-button--weight-primary\b/u);
+    await expect(high).toHaveClass(/\bcdx-button--action-default\b/u);
+    await expect(mid).not.toHaveAttribute('aria-pressed', /.+/u);
+    await expect(dialog.locator('.cdx-button--weight-primary')).toHaveText([
+        'Mid',
+    ]);
+    expect(await reviewSource(page)).toEqual(lead);
+    await expect(talkSummary(page)).toHaveValue('');
     expect(await getPosts(page)).toEqual([]);
 
-    await high.click();
-    await expect(mid).toHaveAttribute('aria-pressed', 'false');
-    await expect(high).toHaveAttribute('aria-pressed', 'true');
     const reviewedLead = lead.replace('importance=Unknown', 'importance=High');
-    expect(await reviewSource(page)).toEqual(reviewedLead);
     await talkSummary(page).fill('Reviewed importance');
     expect(await getPosts(page)).toEqual([]);
-    await save.click();
+    await high.click();
     await expect(
         articlePreview(page).getByRole('heading', {
             name: 'Second game',
@@ -301,10 +297,8 @@ test('the importance category proposes the English rating and saves only the cho
     expect(post).not.toHaveProperty('basetimestamp');
 
     await expect(suggestion).toHaveCount(0);
-    await expect(high).toHaveAttribute('aria-pressed', 'false');
-    await expect(save).toBeDisabled();
-    await dialog.getByRole('button', { name: 'Top', exact: true }).click();
-    await expect(save).toBeEnabled();
+    await expect(dialog.locator('.cdx-button--weight-primary')).toHaveCount(0);
+    await expect(high).toBeEnabled();
     await dialog.getByRole('button', { name: 'Skip', exact: true }).click();
     await expect(
         page.getByText('You reached the end of this category.', {
@@ -326,6 +320,56 @@ test('the importance category proposes the English rating and saves only the cho
         expect.objectContaining({ titles: 'First game', lllang: 'en' }),
         expect.objectContaining({ titles: 'Second game', lllang: 'en' }),
     ]);
+});
+
+test('class and importance category edits share the interval across tabs', async ({
+    context,
+    page,
+}) => {
+    const importance = await context.newPage();
+    const time = new Date('2026-10-04T12:00:00Z');
+    await Promise.all([
+        page.clock.install({ time }),
+        importance.clock.install({ time }),
+    ]);
+    const classDialog = await openCategoryAssessor(page, {
+        categoryMembers: ['Talk:First game'],
+        holdTalk: true,
+    });
+    const importanceDialog = await openCategoryAssessor(
+        importance,
+        {
+            categoryMembers: ['Talk:Second game'],
+            lead: '{{WPVG|class=C|importance=Unknown}}',
+        },
+        'importance',
+    );
+
+    await classDialog.getByRole('button', { name: 'B', exact: true }).click();
+    await expect.poll(() => getPosts(page)).toHaveLength(1);
+    await importanceDialog
+        .getByRole('button', { name: 'High', exact: true })
+        .click();
+    await expect(
+        importanceDialog.getByText(/Finishing 1 background saves/u),
+    ).toBeVisible();
+    expect(await getPosts(importance)).toEqual([]);
+
+    await page.evaluate(() => {
+        (globalThis as any).__fixture.releaseTalk();
+    });
+    await expect(
+        classDialog.getByText('You reached the end of this category.'),
+    ).toBeVisible();
+    await importance.clock.fastForward(3000);
+    expect(await getPosts(importance)).toEqual([]);
+    await importance.clock.fastForward(3500);
+    await expect.poll(() => getPosts(importance)).toHaveLength(1);
+    expect((await getPosts(importance))[0]).toMatchObject({
+        title: 'Talk:Second game',
+        nocreate: true,
+        text: expect.stringContaining('importance=High'),
+    });
 });
 
 test('ordinary pages and other categories keep the ordinary assessor link', async ({
@@ -378,9 +422,10 @@ test('category preview and background assessment ignore an unavailable registrat
     await expectOnlyCategoryReads(page);
 });
 
-test('a class action preserves existing flags and saves the exact selected-grade source immediately', async ({
+test('class actions advance immediately and save each exact lead in sequence', async ({
     page,
 }) => {
+    await page.clock.install();
     await openCategoryAssessor(page, {
         categoryMembers: ['Talk:First game', 'Talk:Second game'],
         holdTalk: true,
@@ -428,6 +473,23 @@ test('a class action preserves existing flags and saves the exact selected-grade
     await talkSummary(page).fill('Reviewed second category cleanup');
     expect(await getPosts(page)).toHaveLength(1);
     await batchButton(page, 'C').click();
+    await expect(page.locator('iframe[title="Article preview"]')).toHaveCount(
+        0,
+    );
+    await expect(page.locator('.cdx-button-group')).toHaveCount(0);
+    expect(await queueSnapshot(page)).toEqual(queueBefore);
+    const finishing = page.getByText(
+        'Finishing 2 background saves. Failed articles will be shown again.',
+        { exact: true },
+    );
+    await expect(finishing).toBeVisible();
+    expect(await getPosts(page)).toHaveLength(1);
+    await page.evaluate(() => {
+        (globalThis as any).__fixture.releaseTalk();
+    });
+    await expect(finishing).toHaveCount(0);
+    expect(await getPosts(page)).toHaveLength(1);
+    await page.clock.fastForward(6500);
     await expect.poll(() => getPosts(page)).toHaveLength(2);
     const posts = await getPosts(page);
     expect(posts.map((post) => post.title)).toEqual([
@@ -437,20 +499,6 @@ test('a class action preserves existing flags and saves the exact selected-grade
     expect(posts[1]).toMatchObject({
         summary: 'Reviewed second category cleanup',
         text: `${originalSecond.replace('class=Start', 'class=C')}\n\n== Discussion ==\nKeep this discussion exactly.\n`,
-    });
-    await expect(page.locator('iframe[title="Article preview"]')).toHaveCount(
-        0,
-    );
-    await expect(page.locator('.cdx-button-group')).toHaveCount(0);
-    expect(await queueSnapshot(page)).toEqual(queueBefore);
-    await expect(
-        page.getByText(
-            'Finishing 2 background saves. Failed articles will be shown again.',
-            { exact: true },
-        ),
-    ).toBeVisible();
-    await page.evaluate(() => {
-        (globalThis as any).__fixture.releaseTalk();
     });
     await expect(
         page.getByText('You reached the end of this category.', {
@@ -488,6 +536,7 @@ test('Skip advances without writing or queueing the selected assessment', async 
 test('a failed background assessment reappears later with its selected grade and exact review', async ({
     page,
 }) => {
+    await page.clock.install();
     await openCategoryAssessor(page, {
         failTalk: true,
         categoryMembers: ['Talk:First game', 'Talk:Second game'],
@@ -536,6 +585,8 @@ test('a failed background assessment reappears later with its selected grade and
     await expect(page.locator('iframe[title="Article preview"]')).toHaveCount(
         0,
     );
+    expect(await getPosts(page)).toHaveLength(1);
+    await page.clock.fastForward(6500);
     await expect.poll(() => getPosts(page)).toHaveLength(2);
     const posts = await getPosts(page);
     expect(posts).toHaveLength(2);

@@ -20,10 +20,7 @@ import {
     updateVideoGamesImportance,
 } from '../../../domain/assessment.ts';
 import projectConfig from '../../../domain/project-config.ts';
-import {
-    RATED_IMPORTANCE_VALUES,
-    type RatedAssessmentImportance,
-} from '../../../domain/types.ts';
+import type { RatedAssessmentImportance } from '../../../domain/types.ts';
 import { interfaceLocale, msg } from '../../../i18n/index.ts';
 import type { VueModule } from '../codex.ts';
 import { buildEditSummary } from '../assessment-summary.ts';
@@ -88,7 +85,6 @@ export function createCategoryDialogBindings(
     const batchArticle = Vue.ref<CategoryAssessmentPage | null>(null);
     const batchPreview = Vue.ref('');
     const batchSummary = Vue.ref('');
-    const batchImportance = Vue.ref<RatedAssessmentImportance | null>(null);
     const batchDocument = Vue.ref<ArticleDocument | null>(null);
     const batchFinished = Vue.ref(false);
     const batchPendingSaves = Vue.ref(session.pendingSaveCount());
@@ -110,7 +106,6 @@ export function createCategoryDialogBindings(
 
     function displayArticle(article: CategoryAssessmentPage | null): void {
         batchArticle.value = article;
-        batchImportance.value = null;
         if (article == null) {
             batchFinished.value = loadedArticle;
             batchDocument.value = null;
@@ -118,20 +113,13 @@ export function createCategoryDialogBindings(
         }
         loadedArticle = true;
         batchFinished.value = false;
-        const { state, review, importance } = article;
+        const { state, review } = article;
         if (review != null) {
             batchPreview.value = review.previewText;
             batchSummary.value = review.summary;
-            batchImportance.value = review.importance ?? null;
         } else if (isImportanceBatch) {
             batchPreview.value = getTalkPageTopSection(state.page.text);
             batchSummary.value = '';
-            if (importance?.suggestion != null) {
-                applyBatchImportance(
-                    article,
-                    importance.suggestion.importance,
-                );
-            }
         } else {
             batchPreview.value = previewTalkPageTopSection(
                 state.page.text,
@@ -226,49 +214,31 @@ export function createCategoryDialogBindings(
         batchArticle.value.state.summaryDirty = true;
     }
 
-    function applyBatchImportance(
-        article: CategoryAssessmentPage,
+    async function onBatchImportance(
         value: RatedAssessmentImportance,
-    ): void {
-        const { state } = article;
-        const text = updateVideoGamesImportance(
-            state.page.text,
-            value,
-            projectConfig,
-        );
-        if (text == null) return;
-        batchImportance.value = value;
-        batchPreview.value = getTalkPageTopSection(text);
-        if (!state.summaryDirty) {
-            batchSummary.value = buildEditSummary(
-                { ...state.assessment, importance: value },
-                undefined,
-                state.page.text,
-            );
-        }
-    }
-
-    function onBatchImportanceChange(value: unknown): void {
+    ): Promise<void> {
         const article = batchArticle.value;
         if (!active || batchBusy.value || !article?.importance?.editable)
             return;
-        const rating = RATED_IMPORTANCE_VALUES.find(
-            (option) => option === value,
-        );
-        if (rating != null) applyBatchImportance(article, rating);
-    }
-
-    async function onBatchImportanceSave(): Promise<void> {
-        const article = batchArticle.value;
-        const rating = batchImportance.value;
-        if (
-            !active ||
-            batchBusy.value ||
-            !article?.importance?.editable ||
-            rating == null
-        )
-            return;
-        await saveBatchReview(article, rating);
+        const { state } = article;
+        const reviewed =
+            article.review?.importance === value ? article.review : null;
+        const text =
+            reviewed?.previewText ??
+            updateVideoGamesImportance(state.page.text, value, projectConfig);
+        if (text == null) return;
+        batchPreview.value =
+            reviewed?.previewText ?? getTalkPageTopSection(text);
+        if (!state.summaryDirty) {
+            batchSummary.value =
+                reviewed?.summary ??
+                buildEditSummary(
+                    { ...state.assessment, importance: value },
+                    undefined,
+                    state.page.text,
+                );
+        }
+        await saveBatchReview(article, value);
     }
 
     async function onBatchAction(value: unknown): Promise<void> {
@@ -333,10 +303,20 @@ export function createCategoryDialogBindings(
         batchArticle,
         batchPreview,
         batchSummary,
-        batchImportance,
-        batchImportanceButtons: IMPORTANCE_OPTIONS.flatMap(
-            ({ label, value }) => (value === '' ? [] : [{ label, value }]),
-        ),
+        batchImportanceButtons: Vue.computed(() => {
+            const suggestion = batchArticle.value?.importance?.suggestion;
+            return IMPORTANCE_OPTIONS.flatMap(({ label, value }) =>
+                value === ''
+                    ? []
+                    : [
+                          {
+                              label,
+                              value,
+                              suggested: suggestion?.importance === value,
+                          },
+                      ],
+            );
+        }),
         batchEnglishSource: Vue.computed(() => {
             const suggestion = batchArticle.value?.importance?.suggestion;
             if (suggestion == null) return null;
@@ -369,8 +349,7 @@ export function createCategoryDialogBindings(
         ),
         setBatchSummary,
         onBatchAction,
-        onBatchImportanceChange,
-        onBatchImportanceSave,
+        onBatchImportance,
         onBatchCancel,
         onBatchRetry: () => navigate(() => session.current()),
         onBatchOpenChange(value: boolean) {

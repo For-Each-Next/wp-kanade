@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import type {
+    CategoryAssessmentMode,
     CategoryAssessmentPage,
     CategoryAssessmentSession,
 } from '../../src/wpvg-assessor/app/contracts/category.ts';
@@ -41,6 +42,41 @@ test('a class button captures its exact background review before advancing', asy
     assert.equal(fixture.bindings.batchArticle.value, null);
 });
 
+test('an importance retry saves the recovered review even if the English suggestion differs', async () => {
+    const saved: AssessmentSaveReview[] = [];
+    const fixture = createFixture(
+        (_page, review) => saved.push(review),
+        undefined,
+        'importance',
+    );
+    const review: AssessmentSaveReview = {
+        previewText: fixture.page.state.page.text.replace(
+            'importance=Unknown',
+            'importance=High',
+        ),
+        importance: 'High',
+        summary: 'Keep the reviewed edit summary',
+    };
+    fixture.page.review = review;
+    fixture.page.importance = {
+        editable: true,
+        suggestion: { title: 'English game', importance: 'Mid' },
+    };
+    await fixture.ready();
+    assert.deepEqual(saved, []);
+    assert.equal(fixture.bindings.batchPreview.value, review.previewText);
+    assert.equal(fixture.bindings.batchSummary.value, review.summary);
+    assert.deepEqual(
+        fixture.bindings.batchImportanceButtons.value
+            .filter(({ suggested }) => suggested)
+            .map(({ value }) => value),
+        ['Mid'],
+    );
+    await fixture.bindings.onBatchImportance('High');
+    assert.deepEqual(saved, [review]);
+    assert.equal(fixture.navigationCount(), 1);
+});
+
 test('Skip makes no save and cancel ignores a delayed next article', async () => {
     let finishNext: (page: CategoryAssessmentPage) => void = () =>
         assert.fail('Next was not requested');
@@ -66,6 +102,7 @@ test('Skip makes no save and cancel ignores a delayed next article', async () =>
 function createFixture(
     save: (page: CategoryAssessmentPage, review: AssessmentSaveReview) => void,
     next: () => Promise<CategoryAssessmentPage | null> = async () => null,
+    mode: CategoryAssessmentMode = 'class',
 ) {
     let mount: () => void = () => assert.fail('Missing mount callback');
     const Vue: VueModule = {
@@ -92,8 +129,8 @@ function createFixture(
     let disposed = false;
     let unsubscribed = false;
     let navigations = 0;
-    const text =
-        '{{WPBS|class=Unassessed|1={{WikiProject Video games|importance=Low|Sega=yes}}}}';
+    const importance = mode === 'class' ? 'Low' : 'Unknown';
+    const text = `{{WPBS|class=Unassessed|1={{WikiProject Video games|importance=${importance}|Sega=yes}}}}`;
     const state: AssessmentState = {
         api: {} as mw.Api,
         assessment: createDefaultAssessment(projectConfig, text),
@@ -108,7 +145,11 @@ function createFixture(
         summaryDirty: false,
         talkTitle: 'Talk:Example game',
     };
-    const page = { state, position: 1, articleHtml: '<p>Article</p>' };
+    const page: CategoryAssessmentPage = {
+        state,
+        position: 1,
+        articleHtml: '<p>Article</p>',
+    };
     const session: CategoryAssessmentSession = {
         current: async () => page,
         next: async () => {
@@ -133,7 +174,7 @@ function createFixture(
             logger: createLogger('category-dialog-test', { level: 'silent' }),
         },
         session,
-        mode: 'class',
+        mode,
         onClose() {},
     });
     return {
