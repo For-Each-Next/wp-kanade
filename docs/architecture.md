@@ -114,8 +114,8 @@ apply to each selected tool.
 The aggregate entrypoint runs its registered host, frame, and selection checks
 before dispatch. Wiki tools start in the page's JavaScript realm through their
 own startup functions. The standalone scripts use the same functions. Each tool
-applies its page and account rules before mounting. Article Assessor can decorate
-Chinese Wikipedia result links and PetScan results before MediaWiki is ready.
+applies its page and account rules before mounting. Article Assessor decorates
+PetScan results using the page document.
 Metacritic and OpenCritic start WPVG Source Labels with the userscript manager
 APIs.
 

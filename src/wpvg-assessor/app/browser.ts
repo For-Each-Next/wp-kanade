@@ -4,7 +4,7 @@
  * Contents: Independent browser entrypoint.
  */
 
-import { startAssessorSourceLinks, startWiki } from './startup.ts';
+import { startPetScan, startWiki } from './startup.ts';
 
-startAssessorSourceLinks();
+startPetScan();
 startWiki();

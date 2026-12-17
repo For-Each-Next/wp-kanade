@@ -29,7 +29,6 @@ export async function composeStartup(root, aggregate, startups, compact) {
     const library = join(root, 'src/library/browser-startup');
     const variant = compact ? 'compact' : 'readable';
     const external = [];
-    const documentStartup = [];
     const wikiConditions = [];
     const wikiStartup = [];
     for (const startup of startups) {
@@ -54,7 +53,6 @@ export async function composeStartup(root, aggregate, startups, compact) {
                 ? `(${selection}) && (isWikimediaUrl(window.location) || isNativeWikiLoad())`
                 : `https && ${hostCondition(matches)} && ${selection}`,
         );
-        if (tool.domStart) documentStartup.push(launch(enabled, dom));
         wikiStartup.push(launch(enabled, wiki));
     }
     const dispatcher = await bundleScript(aggregate, {
@@ -76,7 +74,6 @@ function startKanade() {
     const selectedWikiTools = [
         ${wikiConditions.join(',\n        ')}
     ];
-    ${documentStartup.join('\n')}
     if (selectedWikiTools.some(Boolean)) runWikiProgram(startKanadeWiki, selectedWikiTools);
 }
 

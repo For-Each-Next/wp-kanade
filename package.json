@@ -1,6 +1,6 @@
 {
     "name": "kanade",
-    "version": "2026.1213.10",
+    "version": "2026.1217.0",
     "private": true,
     "type": "module",
     "description": "Tools for editing Wikimedia pages and identifying game review sources.",

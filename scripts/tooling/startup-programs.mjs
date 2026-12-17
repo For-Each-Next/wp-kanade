@@ -1,4 +1,4 @@
-/** Compile one tool's standalone, wiki, and document startup roles. */
+/** Compile one tool's standalone, wiki, and external-site startup roles. */
 
 import { join } from 'node:path';
 import { bundleScript, prepareDefinitions } from './bundle.mjs';
@@ -29,7 +29,7 @@ export async function compilePrograms(tool, root, compact) {
     const roles = ['standalone'];
     if (tool.matches.some((match) => !tool.externalMatches?.includes(match)))
         roles.push('wiki');
-    if (tool.domStart || tool.externalMatches?.length) roles.push('dom');
+    if (tool.externalMatches?.length) roles.push('dom');
     return Object.fromEntries(
         await Promise.all(
             roles.map(async (role) => [

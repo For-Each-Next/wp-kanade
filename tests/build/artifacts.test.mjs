@@ -48,7 +48,7 @@ const handoffs = tools.map((tool) => {
             ');' +
             'window.rawText = String.raw`first\nlast`;';
     }
-    if (tool.domStart || external.length) {
+    if (external.length) {
         programs.dom =
             'window.starts.push(' +
             JSON.stringify(tool.domStart ? tool.id + '-links' : tool.id) +
@@ -163,7 +163,6 @@ test('aggregate dispatches checked wiki programs through each page realm and kee
             zh,
             'manager',
             [
-                'wpvg-assessor-links',
                 'source-editor',
                 'rev-copy',
                 'draft-copy',
@@ -179,14 +178,10 @@ test('aggregate dispatches checked wiki programs through each page realm and kee
             'disabled',
             [],
         ],
-        [
-            assessorAndRevision,
-            'bridge',
-            ['wpvg-assessor-links', 'rev-copy', 'wpvg-assessor'],
-        ],
-        [assessorAndRevision, 'blocked', ['wpvg-assessor-links']],
-        [assessorAndRevision, 'missing', ['wpvg-assessor-links']],
-        [assessorAndRevision, 'unreadable-bridge', ['wpvg-assessor-links']],
+        [assessorAndRevision, 'bridge', ['rev-copy', 'wpvg-assessor']],
+        [assessorAndRevision, 'blocked', []],
+        [assessorAndRevision, 'missing', []],
+        [assessorAndRevision, 'unreadable-bridge', []],
         [
             'https://wikidata.org/wiki/Q42',
             'unreadable-page',

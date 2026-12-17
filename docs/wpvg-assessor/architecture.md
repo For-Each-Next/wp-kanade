@@ -30,16 +30,14 @@ The `wp-kanade-wpvg-assessor-launcher` link in MediaWiki's page actions menu
 (`p-cactions`) opens the interface appropriate to an article, the unassessed
 class or unknown importance category, or the exact new-page list. Opening it
 loads Vue and Codex through ResourceLoader. Cancelling during loading discards
-late results. After the wiki and page checks, `wpvg-assessor=1` opens the same
-interface and is consumed once. Cleanup preserves the other URL parameters,
-fragment, and host history state.
+late results. Article links on the new-page list use native wiki navigation.
 
 `platform/browser/source-links.ts` decorates eligible links on
-`petscan.toolforge.org`, `petscan.wmcloud.org`, and the Chinese Wikipedia
-new-page list. PetScan startup ends
-after decoration. Browser listeners and DOM observers follow the current
-document and preserve native and modified clicks. The launch marker opens the
-tool without submitting an edit.
+`petscan.toolforge.org` and `petscan.wmcloud.org`. Browser listeners and DOM
+observers follow the current PetScan document and preserve native and modified
+clicks. The `wpvg-assessor=1` marker opens Article Assessor on the wiki after
+the host page checks and is consumed once. Cleanup preserves the other URL
+parameters, fragment, and host history state.
 
 ## Reading and preparing source
 

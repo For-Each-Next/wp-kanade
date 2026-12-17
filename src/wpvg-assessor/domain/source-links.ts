@@ -1,7 +1,7 @@
 /**
  * @file src/wpvg-assessor/domain/source-links.ts
- * Purpose: Recognize supported assessment lists and safe article launch URLs.
- * Contents: Source identity, title routes, and query-marker preservation.
+ * Purpose: Recognize PetScan results and safe article launch URLs.
+ * Contents: PetScan routes, wiki title routes, and query-marker preservation.
  */
 
 import {
@@ -64,20 +64,6 @@ export function isAssessorExternalSource(value: string): boolean {
         PETSCAN_ORIGINS.has(url.origin) &&
         ['/', '/index.php'].includes(url.pathname)
     );
-}
-
-export function getAssessorSourceKind(
-    value: string,
-): 'petscan' | 'wiki' | null {
-    if (isAssessorExternalSource(value)) return 'petscan';
-    const title = readWikiTitle(readPageUrl(value));
-    if (title == null || getTitleNamespaceId(title, 'zhwiki') !== 102)
-        return null;
-    return /^[電电]子[遊游][戲戏]\/新[進进][條条]目$/u.test(
-        title.slice(title.indexOf(':') + 1).trim(),
-    )
-        ? 'wiki'
-        : null;
 }
 
 /** Remove only the launch marker, retaining unrelated query encodings. */

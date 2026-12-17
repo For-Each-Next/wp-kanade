@@ -12,7 +12,7 @@ export default {
     name: 'Article Assessor',
     startupEntrypoint: 'app/startup.ts',
     wikiStart: 'startWiki',
-    domStart: 'startAssessorSourceLinks',
+    domStart: 'startPetScan',
     description:
         'Review and save WikiProject Video games assessments on Chinese Wikipedia.',
     translations: [

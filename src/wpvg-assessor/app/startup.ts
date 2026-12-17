@@ -13,7 +13,7 @@ import {
     getWikiPage,
     startOnWiki,
 } from '#kanade-library/browser-startup/wiki-startup.ts';
-import { getAssessorSourceKind } from '../domain/source-links.ts';
+import { isAssessorExternalSource } from '../domain/source-links.ts';
 import { installAssessorSourceLinks } from '../platform/browser/source-links.ts';
 import { start as startAssessor } from './main.ts';
 
@@ -24,11 +24,11 @@ function isSelected(browser: Window): boolean {
     );
 }
 
-/** Decorate supported result lists using only the page document. */
-export function startAssessorSourceLinks(browser: Window = window): void {
+/** Decorate PetScan results using only the page document. */
+export function startPetScan(browser: Window = window): void {
     if (
         !isSelected(browser) ||
-        getAssessorSourceKind(browser.location.href) == null
+        !isAssessorExternalSource(browser.location.href)
     ) {
         return;
     }

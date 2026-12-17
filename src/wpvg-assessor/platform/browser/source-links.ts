@@ -1,6 +1,6 @@
 /**
  * @file src/wpvg-assessor/platform/browser/source-links.ts
- * Purpose: Add assessment launches to supported result links and consume them once.
+ * Purpose: Add assessment launches to PetScan result links and consume them once.
  * Contents: Scoped link decoration, navigation lifecycle, and launch consumption.
  */
 
@@ -8,12 +8,13 @@ import { assessorWikiOrigin } from '#kanade-library/browser-startup/hosts.ts';
 import {
     ASSESSOR_LAUNCHER_PARAMETER,
     getAssessorDestinationHref,
-    getAssessorSourceKind,
+    isAssessorExternalSource,
     removeAssessorLauncherParameter,
 } from '../../domain/source-links.ts';
 
 const SOURCE_LINK_KEY = Symbol.for('sumire.wpvg-assessor.source-links');
 const consumedLaunchers = new WeakSet<Window>();
+const RESULTS_SELECTOR = '#main_results, #results, #output, table';
 const NAVIGATION_SELECTOR = [
     'nav',
     'header',
@@ -59,15 +60,10 @@ export function installAssessorSourceLinks(
     view: Window,
     doc: Document,
 ): () => void {
-    const sourceKind = getAssessorSourceKind(view.location.href);
-    if (sourceKind == null) return () => {};
+    if (!isAssessorExternalSource(view.location.href)) return () => {};
     const owner = view as unknown as Record<PropertyKey, unknown>;
     const existing = owner[SOURCE_LINK_KEY];
     if (typeof existing === 'function') return existing as () => void;
-    const scope =
-        sourceKind === 'wiki'
-            ? '#mw-content-text, .mw-parser-output'
-            : '#main_results, #results, #output, table';
     const activationEvents = [
         'pointerdown',
         'click',
@@ -78,9 +74,8 @@ export function installAssessorSourceLinks(
 
     function decorateAnchor(anchor: HTMLAnchorElement): void {
         if (
-            !anchor.closest(scope) ||
+            !anchor.closest(RESULTS_SELECTOR) ||
             anchor.closest(NAVIGATION_SELECTOR) ||
-            (sourceKind === 'wiki' && anchor.closest('form')) ||
             anchor.classList.contains('new') ||
             anchor.hasAttribute('download')
         ) {
@@ -113,7 +108,7 @@ export function installAssessorSourceLinks(
 
     function isCurrent(): boolean {
         if (disposed) return false;
-        if (getAssessorSourceKind(view.location.href) !== sourceKind) {
+        if (!isAssessorExternalSource(view.location.href)) {
             dispose();
             return false;
         }

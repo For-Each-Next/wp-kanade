@@ -18,7 +18,9 @@ const metaAction = '#ca-meta-contributions a';
 const assessorActionId = 'wp-kanade-wpvg-assessor-launcher';
 const assessorAction = `#${assessorActionId}`;
 const assessmentSource = 'https://zh.wikipedia.org/wiki/Example_game';
-const articleLink = `<a id="result" href="${assessmentSource}?uselang=en#History">Example game</a>`;
+const articleUrl = `${assessmentSource}?uselang=en`;
+const articleHref = `${articleUrl}#History`;
+const articleLink = `<a id="result" href="${articleHref}">Example game</a>`;
 const decoratedLink = `${assessmentSource}?uselang=en&wpvg-assessor=1#History`;
 const profileOwner = 'For Each ... Next';
 const profilePath = '/wiki/User:For_Each_..._Next';
@@ -263,7 +265,7 @@ for (const format of ['user.js', 'min.js'] as const) {
         expect((await snapshot(page)).writes).toEqual([]);
     });
 
-    test(`wpvg-assessor.${format} decorates the wiki's new-page list before MediaWiki arrives`, async ({
+    test(`wpvg-assessor.${format} keeps native navigation on the new-page list`, async ({
         page,
     }) => {
         await mountWiki(page, {
@@ -281,10 +283,8 @@ for (const format of ['user.js', 'min.js'] as const) {
         });
         await beginWikiStartup(page);
         await install(page, `wpvg-assessor.${format}`);
-        await expect(page.locator('#result')).toHaveAttribute(
-            'href',
-            decoratedLink,
-        );
+        const result = page.locator('#result');
+        await expect(result).toHaveAttribute('href', articleHref);
         await expect(page.locator(assessorAction)).toHaveCount(0);
         await install(page, `kanade.${otherFormat}`);
         expect((await queueState(page)).moduleCallbacks).toBe(1);
@@ -296,9 +296,18 @@ for (const format of ['user.js', 'min.js'] as const) {
         expect((await snapshot(page)).portletMounts).toEqual([
             assessorActionId,
         ]);
+        await expect(result).toHaveAttribute('href', articleHref);
+        await page.route(articleUrl, (route) =>
+            route.fulfill({
+                contentType: 'text/html',
+                body: '<h1>Example game</h1>',
+            }),
+        );
+        await result.click();
+        await expect(page).toHaveURL(articleHref);
     });
 
-    test(`${aggregate} can decorate the wiki list when the manager refuses page insertion`, async ({
+    test(`${aggregate} leaves new-page list links intact when the manager refuses page insertion`, async ({
         page,
     }) => {
         for (const [query, enabled] of [
@@ -324,9 +333,7 @@ for (const format of ['user.js', 'min.js'] as const) {
             });
             await expect(page.locator('#result')).toHaveAttribute(
                 'href',
-                enabled
-                    ? decoratedLink
-                    : `${assessmentSource}?uselang=en#History`,
+                articleHref,
             );
             expect(await wikiAccess()).toEqual([]);
             expect((await managerReports(page))[0].addElementCalls).toBe(
@@ -580,14 +587,11 @@ test('an excluded Article Assessor leaves PetScan links and wiki startup untouch
     const wikiAccess = await watchWikiAccess(page);
     await install(page, 'kanade.user.js');
     await install(page, 'wpvg-assessor.min.js');
-    await expect(page.locator('#result')).toHaveAttribute(
-        'href',
-        `${assessmentSource}?uselang=en#History`,
-    );
+    await expect(page.locator('#result')).toHaveAttribute('href', articleHref);
     expect(await wikiAccess()).toEqual([]);
 });
 
-test('Sumire disallow selectors skip the profile startup queue and the wiki result decorator', async ({
+test('Sumire disallow selectors skip profile and assessor wiki startup', async ({
     page,
 }) => {
     for (const fixture of [
@@ -624,7 +628,7 @@ test('Sumire disallow selectors skip the profile startup queue and the wiki resu
         expect(await queueState(page)).toEqual(before);
         await expect(page.locator('#result')).toHaveAttribute(
             'href',
-            `${assessmentSource}?uselang=en#History`,
+            articleHref,
         );
         await expect(
             page.locator(`${metaAction}, ${assessorAction}`),
